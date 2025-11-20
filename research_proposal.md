@@ -11,3 +11,7 @@ Moritz Christian Reischl, Saad Aldeen Mnowar, Emi Maliqi, Melissa Di Giovanni
 
 ## DQ 2
 How does AI assistance relate to the diagnostic accuracy of radiologists in detecting specific diseases among patient subgroups?
+
+## DQ 3
+Hallo wir sind Saad und Meli 
+
