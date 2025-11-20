@@ -7,7 +7,7 @@ Moritz Christian Reischl, Saad Aldeen Mnowar, Emi Maliqi, Melissa Di Giovanni
 
 # Operationalizations & Data Questions
 ## DQ 1
-
+Dies ist eine erste Frage
 
 ## DQ 2
 How does AI assistance relate to the diagnostic accuracy of radiologists in detecting specific diseases among patient subgroups?
