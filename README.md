@@ -1,4 +1,5 @@
-# How does AI peformance for detection of human illness differ across patient subgroups and influence the overall diagnostic process?
+# AI and medicine
+**How does AI peformance for detection of human illness differ across patient subgroups and influence the overall diagnostic process?**
 
 ## Concepts
 1. AI-assistance: AI predicts illness which the radiologist may use for their own diagnosis
