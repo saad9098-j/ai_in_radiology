@@ -3,12 +3,12 @@
 
 ## Concepts
 * **AI(-assistance)**: AI predicts illnesses based on training on similar, labelled scans with or without illnesses. The radiologist may use these predictions as part of their information environment for their own diagnosis.
-* Human illnesses are illnesses that impede the physical health of the human body.
 * **Radiology** utilizes scans for visualizing bone structure (X-ray), tissues (MRI) and movement of organs (ultrasound) to detect signs of illness or unhealthy developments.
 * **Patient subgroups** are distinct by characteristics that result in different biological characteristics, e.g. gender, age.
 * **Diagnostic performance**:
    * Accuracy: Share of false positives and negatives
    * Efficiency: Time for diagnosis
+* **Human illnesses** are illnesses that impede the physical health of the human body.
 
 ## Dataset
 https://www.nature.com/articles/s41597-025-05054-0
