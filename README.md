@@ -1,17 +1,25 @@
 # AI and medicine
-**How does AI influence the detection of human illness using radiology, particularly among different patient subgroups?**
+**How does AI influence the detection of human illness using radiology and genomics, particularly among different patient subgroups?**
 
 ## Concepts
-* **AI(-assistance)**: AI predicts illnesses based on training on similar, labelled scans with or without illnesses. The radiologist may use these predictions as part of their information environment for their own diagnosis.
-* **Radiology** utilizes scans for visualizing bone structure (X-ray), tissues (MRI) and movement of organs (ultrasound) to detect signs of illness or unhealthy developments.
+### AI in radiology
+* **AI(-assistance)**: the AI used is CheXpert. CheXpert is a deep learning algorithm trained on 224,316 chest radiographs of 65,240 patients and uses only the X-ray image to predict the prevalence of fourteen thoracic pathologies. The radiologist may use the AI predictions as part of their information environment for their own diagnosis. See the designs in the study for more Information.
+* **Radiology** utilizes scans for visualizing bone structure (X-ray) to detect signs of illness or unhealthy developments.
 * **Patient subgroups** are distinct by characteristics that result in different biological characteristics, e.g. gender, age.
 * **Diagnostic performance**:
    * Accuracy: Share of false positives and negatives
    * Efficiency: Time for diagnosis
-* **Human illnesses** are illnesses that impede the physical health of the human body.
-
-## Dataset
-https://www.nature.com/articles/s41597-025-05054-0
+* **Pathologies** are illnesses that impede the physical health of the human body.
+* **Clinical data** are a summary of the clinical history of the patients.
+### AI in genomics
+* **ClinVar** is the massive database where doctors and labs have deposited their findings for over a decade. It documents how many times a specific variant has been seen, and what the medical consensus is on its effect.
+* **CADD** is the AI model (specifically, the Support Vector Machine) that combines over 60 evolutionary and genomic features. It was trained to distinguish between evolutionary survivors and evolutionary losers.
+## Datasets & APIs
+* https://www.nature.com/articles/s41597-025-05054-0
+* BRCA1 gene (breast cancer): https://www.ncbi.nlm.nih.gov/clinvar/?term=%22BRCA1%22%5BGENE%5D&redir=gene
+* SCN1A gene (epilepsy gene): 
+* HFE gene (Iron Overload gene): 
+* https://cadd.gs.washington.edu/api but might also use https://myvariant.info/ as an integrator
 
 ### Variables in _dataset_study_:
 #### AI-assistance:
@@ -34,9 +42,15 @@ https://www.nature.com/articles/s41597-025-05054-0
 
 ### Variables in _dataset_patients_:
 #### Patient subgroups
-- _age_
-- _gender_
+- _X_: contains age, gender and clinical history seperated bz commas
 - _patient_id_ links _dataset_patients_ and _dataset_study_
+- this dataset is dirty!!
+
+### Variables in _dataset_clinvar_:
+- #### Ground truth: _germline.classification_ either benign or pathogenic
+- #### Molecular address of the mutation for the api requests:
+  1. 1st Priority: _dbSNP.ID_
+  2. 2nd Priority: _Canonicial.SPDI_ to construct the HGVS_id
 
 # Operationalization
 ## DQ1: Are AI predictions better than radiologist diagnostic performance overall, with patient history and/or with AI assistance?
@@ -76,6 +90,15 @@ Same as DQ1
 
 ### DVs in dataset_study:
 Same as DQ1
+
+## DQ5: How does the pre-trained evolutionary AI score (CADD score) relate to real-world clinical pathogenicity in BRCA1 genetic variants?
+### IVs:
+- CADD Score: the classification of the pathogenicity predicted by the AI obtained using the API
+
+### DVs in dataset_clinvar_BRCA1:
+- _gremlin.classification_: archived reports of the variation
+
+## DQ6: Does the CADD AI perform better at detecting diseases that appear early in life (Pediatric Onset) versus those that appear later (Adult Onset)?
 
 # Authors
 Moritz Christian Reischl, Saad Aldeen Mnowar, Emi Maliqi, Melissa Di Giovanni
