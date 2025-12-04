@@ -72,7 +72,16 @@ How does AI(-assistance) influence the diagnostic performance of detecting patho
 ### DVs in dataset_study:
 Same as DQ1
 
-## DQ3: How do pathology characteristics influence diagnostic performance?
+## DQ3: How does age impact diagnostic performance of radiologists without AI, with AI-assistance and AI?
+### IVs in dataset_patients:
+- age
+
+### DVs in dataset_study:
+- pathology
+- alg_pred
+- gt_average_all
+
+## Potential other DQs: How do pathology characteristics influence diagnostic performance?
 ### IVs in dataset_study:
 - Position in pathology hierarchy
 - Response to severity question
