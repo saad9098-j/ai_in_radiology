@@ -1,25 +1,26 @@
 # AI and medicine
-**How does AI influence the detection of human illness using radiology and genomics, particularly among different patient subgroups?**
+**How does AI influence the detection of human illness using radiology and genomics, particularly among different patient subgroups?
+How does AI(-assistance) influence the diagnostic performance of detecting pathologies using radiology**
 
 ## Concepts
 ### AI in radiology
-* **AI(-assistance)**: the AI used is CheXpert. CheXpert is a deep learning algorithm trained on 224,316 chest radiographs of 65,240 patients and uses only the X-ray image to predict the prevalence of fourteen thoracic pathologies. The radiologist may use the AI predictions as part of their information environment for their own diagnosis. See the designs in the study for more Information.
-* **Radiology** utilizes scans for visualizing bone structure (X-ray) to detect signs of illness or unhealthy developments.
-* **Patient subgroups** are distinct by characteristics that result in different biological characteristics, e.g. gender, age.
+* influence: show correlation between diagnoses of AI and of radiologists ??
+* **AI(-assistance)**: The radiologist may use the AI predictions as part of their information environment for their own diagnosis. 
+* **Radiology** utilizes breast scans for visualizing bone structure (X-ray) to detect pathologies
 * **Diagnostic performance**:
-   * Accuracy: Share of false positives and negatives
+   * Accuracy: Share of false positives and negatives 
    * Efficiency: Time for diagnosis
 * **Pathologies** are illnesses that impede the physical health of the human body.
-* **Clinical data** are a summary of the clinical history of the patients.
 ### AI in genomics
 * **ClinVar** is the massive database where doctors and labs have deposited their findings for over a decade. It documents how many times a specific variant has been seen, and what the medical consensus is on its effect.
 * **CADD** is the AI model (specifically, the Support Vector Machine) that combines over 60 evolutionary and genomic features. It was trained to distinguish between evolutionary survivors and evolutionary losers.
 ## Datasets & APIs
-* https://www.nature.com/articles/s41597-025-05054-0
-* BRCA1 gene (breast cancer): https://www.ncbi.nlm.nih.gov/clinvar/?term=%22BRCA1%22%5BGENE%5D&redir=gene
-* SCN1A gene (epilepsy gene): 
-* HFE gene (Iron Overload gene): 
-* https://cadd.gs.washington.edu/api but might also use https://myvariant.info/ as an integrator
+* Radiology study: https://www.nature.com/articles/s41597-025-05054-0 ; the AI used is CheXpert. CheXpert is a deep learning algorithm trained on 224,316 chest radiographs of 65,240 patients and uses only the X-ray image to predict the prevalence of fourteen thoracic pathologies. 
+* Plan B: genomics:
+  * BRCA1 gene (breast cancer): https://www.ncbi.nlm.nih.gov/clinvar/?term=%22BRCA1%22%5BGENE%5D&redir=gene
+  * SCN1A gene (epilepsy gene): 
+  * HFE gene (Iron Overload gene): 
+  * https://cadd.gs.washington.edu/api but might also use https://myvariant.info/ as an integrator
 
 ### Variables in _dataset_study_:
 #### AI-assistance:
@@ -53,15 +54,13 @@
   2. 2nd Priority: _Canonicial.SPDI_ to construct the HGVS_id
 
 # Operationalization
-## DQ1: Are AI predictions better than radiologist diagnostic performance overall, with patient history and/or with AI assistance?
+## DQ1: Are AI predictions more accurate than radiologist diagnostic performance without AI assistance?
 ### IVs in dataset_study:
-- with_ai
 - treatment
 
 ### DVs in dataset_study:
-- active_time
 - pathology
-- probability
+(- probability) (wie sicher ist sich der Radiologe, data cleaning)
 - alg_pred
 - group_ground_truth
 
