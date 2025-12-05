@@ -1,6 +1,7 @@
-# AI and medicine
+# Research question
+## How does AI(-assistance) influence the diagnostic performance of detecting pathologies using radiology**# 
 **How does AI influence the detection of human illness using radiology and genomics, particularly among different patient subgroups?
-How does AI(-assistance) influence the diagnostic performance of detecting pathologies using radiology**
+
 
 ## Concepts
 ### AI in radiology
@@ -64,13 +65,7 @@ How does AI(-assistance) influence the diagnostic performance of detecting patho
 - alg_pred
 - group_ground_truth
 
-## DQ2: How do patient subgroups impact diagnostic performance of (AI-assisted) radiologists and AI?
-### IVs in dataset_patients:
-- age
-- gender
-
-### DVs in dataset_study:
-Same as DQ1
+## DQ2: (Saad/Emi) Comparison between dignostic performance of radiologists without and with AI assistance?
 
 ## DQ3: How does age impact diagnostic performance of radiologists without AI, with AI-assistance and AI?
 ### IVs in dataset_patients:
@@ -90,7 +85,14 @@ Same as DQ1
 ### DVs in dataset_study:
 Same as DQ1
 
-## DQ4: How does AI influence diagnostic performance under different circumstances?
+## DQ4: (Melissa) How does AI diagnostic accuracy vary across gender subgroups compared to radiologists?
+### IVs in dataset_patients:
+- gender
+
+### DVs in dataset_patients:
+
+
+## DQ5: How does AI influence diagnostic performance under different circumstances?
 ### IVs in dataset_study:
 - inventive_round: Incenctive for correct diagnosis was provided
 - total_num_rounds: Total number of reads by one radiologist => experience of radiologist
@@ -99,14 +101,14 @@ Same as DQ1
 ### DVs in dataset_study:
 Same as DQ1
 
-## DQ5: How does the pre-trained evolutionary AI score (CADD score) relate to real-world clinical pathogenicity in BRCA1 genetic variants?
+## DQ6: How does the pre-trained evolutionary AI score (CADD score) relate to real-world clinical pathogenicity in BRCA1 genetic variants?
 ### IVs:
 - CADD Score: the classification of the pathogenicity predicted by the AI obtained using the API
 
 ### DVs in dataset_clinvar_BRCA1:
 - _gremlin.classification_: archived reports of the variation
 
-## DQ6: Does the CADD AI perform better at detecting diseases that appear early in life (Pediatric Onset) versus those that appear later (Adult Onset)?
+## DQ7: Does the CADD AI perform better at detecting diseases that appear early in life (Pediatric Onset) versus those that appear later (Adult Onset)?
 
 # Authors
 Moritz Christian Reischl, Saad Aldeen Mnowar, Emi Maliqi, Melissa Di Giovanni
