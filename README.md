@@ -1,11 +1,9 @@
 # Research question
-## How does AI(-assistance) influence the diagnostic performance of detecting pathologies using radiology**# 
-**How does AI influence the detection of human illness using radiology and genomics, particularly among different patient subgroups?
-
+## How does AI(-assistance) influence the diagnostic performance of detecting pathologies using radiology?
 
 ## Concepts
 ### AI in radiology
-* influence: show correlation between diagnoses of AI and of radiologists ??
+* **influence**: show correlation between diagnoses of AI and of radiologists ??
 * **AI(-assistance)**: The radiologist may use the AI predictions as part of their information environment for their own diagnosis. 
 * **Radiology** utilizes breast scans for visualizing bone structure (X-ray) to detect pathologies
 * **Diagnostic performance**:
