@@ -16,6 +16,8 @@ def parse_indication(text):
     age: int
     if age_match:
         age = int(age_match.group(1)) # None if "Unknown age" or missing, group(1) => the digits prior search text
+        if age == 118 or age == 119: # 10+ times age of 118 or 119 => not plausible
+            age = None
     else:
         age = None # Outside int, because it doesn't accept None
     # print("age: "+str(age))
