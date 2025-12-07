@@ -1,47 +1,52 @@
 import pandas as pd
 import re
+import pyarrow # For storing dataset as parquet (table with neat columns). Requires: pip install pyarrow in terminal
 
 """
-solve the missing age values in the indication column
+Return age, gender and symptoms from 'indication' column in dataset_patients.csv
 :param row_list: the row string of indication split by ','
-:return row_list: the same row_list with 'Unknown age' if missing
+:return row_list: the same row_list with None if missing
 """
-def normalize_age(row_list):
-    is_missing_or_invalid = (
-        len(row_list) == 0  # 1. If the list is completely empty
-        or (
-            row_list[0] != "Unknown age"  # 2. If it's not "Unknown age"
-            and not re.search(r"\d+\s*years of age", row_list[0].strip()) # 3. And it doesn't match the age format
-        )
-    )
+def parse_indication(text):
+    if not isinstance(text, str):
+        return pd.Series([None, None, None])
 
-    if is_missing_or_invalid:
-        # print(f"Adding 'Unknown age' to: {row_list}")
-        row_list.insert(0, "Unknown age")
-    
-    return row_list
+    # Extract age
+    age_match = re.search(r'(\d+)\s+years', text)
+    age: int
+    if age_match:
+        age = int(age_match.group(1)) # None if "Unknown age" or missing, group(1) => the digits prior search text
+    else:
+        age = None # Outside int, because it doesn't accept None
+    # print("age: "+str(age))
 
-# read the csv
-df = pd.read_csv("dataset_patients.csv")
+    # Extract gender
+    gender_match = re.search(r'\b(Male|Female)\b', text, re.IGNORECASE)
+    gender = gender_match.group(1).capitalize() if gender_match else None # None if "Unknown" or missing, group(1) => the digits prior search text, sometimes lowercase
+    # print("gender: "+str(gender))
 
-# dimensions to check if we have output for all patients
-print(f"dimentions of df are: {df.shape}")
+    # Remove the extracted age + gender portion to get the remaining symptoms
+    cleaned = text
+    cleaned = re.sub(r'\d+\s+years of age,?\s*', '', cleaned, flags=re.IGNORECASE) # removes digits and spaces prior 'years of age', optional comma and optional spaces after
+    cleaned = re.sub(r'\bFemale\b,?\s*|\bMale\b,?\s*', '', cleaned, flags=re.IGNORECASE) # removes 'Female' or 'Male' with word boundaries, optional comma and optional spaces after
+    symptoms = cleaned.strip(" ,.") # removes commas at the beginning or end of the remaining string
+    # print("symptoms: "+str(symptoms))
 
-# empty lists to hold separate parameters of indication
-age = []
-gender = []
-symptoms = []
+    return pd.Series([age, gender, symptoms])
 
-# iterating over each row in the df
-for i, row in df.iterrows():
-    s = row["indication"].split(',')
-    row_str = normalize_age(s)
-    
-    age.append(row_str[0])
-    # TODO: append also gender at pos2 and symptoms at pos3 after normalizing if needed
-    
-# check if the array has values for all patients
-print(f"the length of age is: {len(age)}")
-# print(f"the length of age is: {len(age)}")
-# print(f"the length of gender is: {len(gender)}")
-# print(f"the length of symptoms is: {len(symptoms)}")
+# Read the csv
+raw = pd.read_csv("dataset_patients.csv")
+
+# Dimensions to check if we have output for all patients
+print(f"dimentions of df are: {raw.shape}")
+
+# Store patient data as a df for easy joining via patient_id
+patient_df = pd.DataFrame(columns=["patient_id","age","gender","symptoms"])
+patient_df["patient_id"] = raw["patient_id"] # column storage => column operations run in C-speed (fast), row loops in Python-speed (slow)
+patient_df[["age", "gender", "symptoms"]] = raw["indication"].apply(parse_indication)
+
+# Take a look at final table
+print(patient_df)
+
+# Store dataset_patients as cleaned parquet which preserves all dtypes exactly. Read with: pd.read_parquet("dataset_patients_cleaned.parquet")
+patient_df.to_parquet("dataset_patients_cleaned.parquet", index=False)
