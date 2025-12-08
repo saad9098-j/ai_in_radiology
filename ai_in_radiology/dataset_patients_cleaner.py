@@ -1,6 +1,5 @@
 import pandas as pd
 import re
-import pyarrow # For storing dataset as parquet (table with neat columns). Requires: pip install pyarrow in terminal
 
 def parse_indication(indication_text):
     """
@@ -51,5 +50,9 @@ patient_df[["age", "gender", "symptoms"]] = raw["indication"].apply(parse_indica
 # Take a look at final table
 print(patient_df)
 
-# Store dataset_patients as cleaned parquet which preserves all dtypes exactly. Read with: pd.read_parquet("dataset_patients_cleaned.parquet")
+""" 
+Store dataset_patients as cleaned parquet which preserves all dtypes exactly.
+Requires: pip install pyarrow in terminal
+Read with: pd.read_parquet("dataset_patients_cleaned.parquet") 
+"""
 patient_df.to_parquet("dataset_patients_cleaned.parquet", index=False)
