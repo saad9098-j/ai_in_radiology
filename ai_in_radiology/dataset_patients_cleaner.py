@@ -2,17 +2,18 @@ import pandas as pd
 import re
 import pyarrow # For storing dataset as parquet (table with neat columns). Requires: pip install pyarrow in terminal
 
-"""
-Return age, gender and symptoms from 'indication' column in dataset_patients.csv
-:param row_list: the row string of indication split by ','
-:return row_list: the same row_list with None if missing
-"""
-def parse_indication(text):
-    if not isinstance(text, str):
+def parse_indication(indication_text):
+    """
+    Return age, gender and symptoms from 'indication' column in dataset_patients.csv
+    :param indication_text: the row string of indication split by ','
+    :return: the same row_list with None if missing
+    """
+
+    if not isinstance(indication_text, str):
         return pd.Series([None, None, None])
 
     # Extract age
-    age_match = re.search(r'(\d+)\s+years', text)
+    age_match = re.search(r'(\d+)\s+years', indication_text)
     age: int
     if age_match:
         age = int(age_match.group(1)) # None if "Unknown age" or missing, group(1) => the digits prior search text

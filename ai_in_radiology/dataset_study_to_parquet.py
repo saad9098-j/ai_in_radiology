@@ -1,11 +1,16 @@
 import csv
 import pandas as pd
 
-# Convert dataset_study from .txt to .parquet with row count
-def writeDatasetParquet(newName: str, row_limit: int = None) -> str:
+def writeDatasetParquet(new_name: str, row_limit: int = None) -> str:
+    """
+    Convert .txt file with tab "\\t" as separator to parquet
+    :param new_name: the title of the new file without suffix
+    :param row_limit: optionally the number of rows to store, default: all
+    :return: the file name that was created as parquet
+    """
 
     readTxtFilename = r'ai_in_radiology\dataset_study.txt'
-    writeParquetFilename = f'ai_in_radiology/{newName}.parquet'
+    writeParquetFilename = f'ai_in_radiology/{new_name}.parquet'
 
     try:
         # Read TXT as DataFrame
