@@ -1,0 +1,72 @@
+---
+title: "DQ1"
+author: "saad"
+date: "2025-12-05"
+output: html_document
+---
+
+# DQ1: Are AI predictions more accurate than radiologist diagnostic performance without AI assistance?
+
+## Variables:
+
+-   **IVs**:
+
+    -   treatment: defines the specific conditions under which a radiologist read a case (with/without ai-assistance/clinical history)
+    -   predictive source: comparison between two different sets of prediction scores (probability of radiologist and alg_pred of AI)
+
+-   **DVs**:
+
+    -   accuracy: Absolute error between the prediction scores and the ground truth
+
+## Plan:
+
+1.  load the library tidyverse and the dataset
+
+```{r}
+library(tidyverse) 
+df_study <- read_delim(file.choose())
+```
+
+2.  filter the treatment (no ai-assisted predictions) and the design to keep it constant (this also filters the ground truth radiologists)
+
+```{r}
+# without clinical history NIN
+des1_NAI_NIN_df <- filter(df_study, design == 1, treatment == "NIN_NAI")
+# des2_NAI_NIN_df <- filter(df_study, design == 2, treatment == "NIN_NAI")
+# des3_NAI_NIN_df <- filter(df_study, design == 3, treatment == "NIN_NAI")
+
+# with clinical history IN
+# des1_NAI_IN_df <- filter(df_study, design == 1, treatment == "IN_NAI")
+# des2_NAI_IN_df <- filter(df_study, design == 2, treatment == "IN_NAI")
+# des3_NAI_IN_df <- filter(df_study, design == 3, treatment == "IN_NAI")
+```
+
+3.  read the variables of each entry as a datapoint (patient_id, pathology, gt_average_all, probability and alg_pred)
+
+```{r}
+# without clinical history NIN
+filtered_df <- select(des1_NAI_NIN_df, uid_clean, patient_id, pathology, treatment, probability, alg_pred, gt_average_all)
+# filtered_df <- select(des2_NAI_NIN_df, uid_clean, patient_id, pathology, treatment, probability, alg_pred, gt_average_all)
+# filtered_df <- select(des3_NAI_NIN_df, uid_clean, patient_id, pathology, treatment, probability, alg_pred, gt_average_all)
+
+# with clinical history IN
+# filtered_df <- select(des1_NAI_IN_df, uid_clean, patient_id, pathology, treatment, probability, alg_pred, gt_average_all)
+# filtered_df <- select(des2_NAI_IN_df, uid_clean, patient_id, pathology, treatment, probability, alg_pred, gt_average_all)
+# filtered_df <- select(des3_NAI_IN_df, uid_clean, patient_id, pathology, treatment, probability, alg_pred, gt_average_all)
+```
+
+4.  remove the pathology/patient observation with no alg_pred (remove NAs from the dataframe)
+
+```{r}
+no_NA_filtered_df <- na.omit(filtered_df)
+```
+
+5.  calculate the absolute errors and create a new column for the absolute errors
+    -   rad_err = \|gt_average_all - probability\|
+    -   ai_err = \|gt_average_all - alg_pred\|
+
+```{r}
+new_df <- mutate(no_NA_filtered_df, rad_err = abs(gt_average_all - probability), ai_err = abs(gt_average_all - alg_pred))
+```
+
+6.  plot the results
