@@ -3,7 +3,8 @@ import re
 
 def parse_indication(indication_text):
     """
-    Return age, gender and symptoms from 'indication' column in dataset_patients.csv
+    Store age, gender and symptoms from 'indication' column in dataset_patients_cleaned.parquet.
+    Read with: pd.read_parquet("dataset_patients_cleaned.parquet").
     :param indication_text: the row string of indication split by ','
     :return: the same row_list with None if missing
     """

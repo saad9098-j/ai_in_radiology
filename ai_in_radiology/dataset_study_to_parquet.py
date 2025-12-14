@@ -1,6 +1,11 @@
 import csv
 import pandas as pd
 
+"""
+Generates .parquet-file identical to dataset_study.txt.
+Read with: pd.read_parquet("dataset_study.parquet") 
+"""
+
 new_name = "dataset_study"
 
 readTxtFilename = r'ai_in_radiology\dataset_study.txt'
