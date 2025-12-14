@@ -24,12 +24,12 @@ def parse_indication(indication_text):
     # print("age: "+str(age))
 
     # Extract gender
-    gender_match = re.search(r'\b(Male|Female)\b', text, re.IGNORECASE)
+    gender_match = re.search(r'\b(Male|Female)\b', indication_text, re.IGNORECASE)
     gender = gender_match.group(1).capitalize() if gender_match else None # None if "Unknown" or missing, group(1) => the digits prior search text, sometimes lowercase
     # print("gender: "+str(gender))
 
     # Remove the extracted age + gender portion to get the remaining symptoms
-    cleaned = text
+    cleaned = indication_text
     cleaned = re.sub(r'\d+\s+years of age,?\s*', '', cleaned, flags=re.IGNORECASE) # removes digits and spaces prior 'years of age', optional comma and optional spaces after
     cleaned = re.sub(r'\bFemale\b,?\s*|\bMale\b,?\s*', '', cleaned, flags=re.IGNORECASE) # removes 'Female' or 'Male' with word boundaries, optional comma and optional spaces after
     symptoms = cleaned.strip(" ,.") # removes commas at the beginning or end of the remaining string
