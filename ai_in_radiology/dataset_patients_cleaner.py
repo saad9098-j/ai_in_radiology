@@ -48,6 +48,9 @@ patient_df = pd.DataFrame(columns=["patient_id","age","gender","symptoms"])
 patient_df["patient_id"] = raw["patient_id"] # column storage => column operations run in C-speed (fast), row loops in Python-speed (slow)
 patient_df[["age", "gender", "symptoms"]] = raw["indication"].apply(parse_indication)
 
+# Group age into 10-year groups
+patient_df["age_group"] = (patient_df["age"] - 1) // 10 + 1 # // is floor division operator: Divide a by b, then take the floor (round down)
+
 # Take a look at final table
 print(patient_df)
 
