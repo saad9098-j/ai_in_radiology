@@ -1,0 +1,107 @@
+---
+title: "pivoting"
+author: "saad"
+date: "2025-12-18"
+output: html_document
+---
+
+## Load packages and dataset
+We use tidyverse for data manipulation and arrow to export the final dataframe as parquet
+
+```{r}
+library(tidyverse)
+library(arrow)
+study_df <- read_delim(file.choose())
+
+```
+
+## Select relevant variables, filter, remove NAs:
+-  keep only the columns needed
+-  filter to group_ground_truth == FALSE
+-  remove rows with missing values (many pathologies have no alg_pred)
+
+```{r}
+df_long <- study_df |>
+  select(
+    uid_clean,
+    patient_id,
+    pathology,
+    with_ai,
+    with_ch,
+    probability,
+    alg_pred,
+    gt_binary_simple_all,
+    group_ground_truth
+  ) |>
+  filter(
+    group_ground_truth == FALSE
+  ) |>
+  na.omit()
+
+```
+
+## Create new column reader condition:
+
+```{r}
+df_long <- df_long |>
+  mutate(
+    reader_condition = case_when(
+      with_ai == FALSE & with_ch == FALSE ~ "rad_only",
+      with_ai == FALSE & with_ch == TRUE  ~ "rad_ch",
+      with_ai == TRUE  & with_ch == TRUE  ~ "rad_ai_ch",
+      with_ai == TRUE  & with_ch == FALSE ~ "rad_ai",
+      TRUE ~ NA_character_
+    )
+  )
+
+```
+
+## Pivot to long format:
+We pivot probability and alg_pred into one prediction column pred.
+This also creates a method indicator column.
+
+```{r}
+df_long <- df_long |>
+  pivot_longer(
+    cols = c(probability, alg_pred),
+    names_to = "method",
+    values_to = "pred"
+)
+
+```
+
+## Create method labels and final condition:
+-  recode method to "reader" vs "ai_only"
+-  create a single condition column:
+     -  reader rows keep their reader_condition
+     -  AI rows get "ai_only"
+```{r}
+df_long <- df_long |>
+  mutate(
+    method = recode(method,
+                    probability = "reader",
+                    alg_pred    = "ai_only"
+    ),
+    condition = if_else(method == "reader", reader_condition, "ai_only")
+  )
+
+```
+
+## Keep one AI-only row per case (patient_id/pathology):
+
+```{r}
+df_long <- df_long |>
+  group_by(patient_id, pathology, method) |>
+  filter(method == "reader" | row_number() == 1) |>
+  ungroup()
+
+```
+
+## Set uid_clean to NA for AI-only rows:
+
+```{r}
+df_final <- df_long |>
+  mutate(
+    uid_clean = if_else(method == "ai_only", NA_character_, uid_clean)
+  )
+```
