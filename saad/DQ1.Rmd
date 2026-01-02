@@ -24,7 +24,7 @@ output: html_document
 
 See [this analysis](./ai_in_radiology/pivoting_dataset_study.Rmd). After that we have this [dataset](./ai_in_radiology/pivoted_dataset_study.parquet), which looks like this:
 
-![](C:/HAs/Data_science_project/directory/imgs/pivoted_dataset_study.png)
+![](../imgs/pivoted_dataset_study.png)
 
 ### calculate AUROC with pROC:
 
