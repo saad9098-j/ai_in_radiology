@@ -9,64 +9,86 @@ output: html_document
 
 ## Variables:
 
--   **IVs**:
+-   **IVs**: Source of prediction (AI vs. radiologist), operationalized as the prediction score used:
 
-    -   treatment: defines the specific conditions under which a radiologist read a case (with/without ai-assistance/clinical history)
-    -   predictive source: comparison between two different sets of prediction scores (probability of radiologist and alg_pred of AI)
+    -   AI score: alg_pred
+    -   Radiologist's score: probability where with_ai = FALSE
 
 -   **DVs**:
 
-    -   accuracy: Absolute error between the prediction scores and the ground truth
+    -   Diagnostic performance, operationalized as discriminative ability measured by AUROC computed against the binary ground truth gt binary simple all.
 
 ## Plan:
 
-1.  load the library tidyverse and the dataset
+### tidy the data:
+
+See [this analysis](./ai_in_radiology/pivoting_dataset_study.Rmd). After that we have this [dataset](./ai_in_radiology/pivoted_dataset_study.parquet), which looks like this:
+
+![](C:/HAs/Data_science_project/directory/imgs/pivoted_dataset_study.png)
+
+### calculate AUROC with pROC:
+
+#### install and load the libraries and the dataset:
+
+-   tidyverse for data manipulation
+-   pROC for the curve and the area under it
 
 ```{r}
+
+# install.packages("tidyverse")
+# install.packages("pROC")
+
 library(tidyverse) 
-df_study <- read_delim(file.choose())
+library(pROC)
+
+study_df <- read_parquet(file.choose())
+
 ```
 
-2.  filter the treatment (no ai-assisted predictions) and the design to keep it constant (this also filters the ground truth radiologists)
+#### get the receiver operating characteristics:
+
+-   filter for the condition (ai_only, reader_only or reader_ch)
+-   call pROC::roc with pred as predictor and binary ground truth as response
 
 ```{r}
-# without clinical history NIN
-des1_NAI_NIN_df <- filter(df_study, design == 1, treatment == "NIN_NAI")
-# des2_NAI_NIN_df <- filter(df_study, design == 2, treatment == "NIN_NAI")
-# des3_NAI_NIN_df <- filter(df_study, design == 3, treatment == "NIN_NAI")
 
-# with clinical history IN
-# des1_NAI_IN_df <- filter(df_study, design == 1, treatment == "IN_NAI")
-# des2_NAI_IN_df <- filter(df_study, design == 2, treatment == "IN_NAI")
-# des3_NAI_IN_df <- filter(df_study, design == 3, treatment == "IN_NAI")
+# AI score
+roc_ai_only <- study_df |>
+  filter(condition == "ai_only") |>
+  roc(
+    response  = gt_binary_simple_all,
+    predictor = pred,
+    quiet = TRUE # quiet in pROC::roc is set to TRUE to quiet the informational messages for a clean console
+  )
+
+# radiologist score
+roc_rad_only <- study_df |>
+  filter(condition == "reader_only") |>
+  roc(
+    response  = gt_binary_simple_all,
+    predictor = pred,
+    quiet = TRUE
+  )
+
+# radiologist score with clinical history
+roc_rad_ch <- study_df |>
+  filter(condition == "reader_ch") |>
+  roc(
+    response  = gt_binary_simple_all,
+    predictor = pred,
+    quiet = TRUE
+  )
 ```
 
-3.  read the variables of each entry as a datapoint (patient_id, pathology, gt_average_all, probability and alg_pred)
+#### get the area under the curve:
 
 ```{r}
-# without clinical history NIN
-filtered_df <- select(des1_NAI_NIN_df, uid_clean, patient_id, pathology, treatment, probability, alg_pred, gt_average_all)
-# filtered_df <- select(des2_NAI_NIN_df, uid_clean, patient_id, pathology, treatment, probability, alg_pred, gt_average_all)
-# filtered_df <- select(des3_NAI_NIN_df, uid_clean, patient_id, pathology, treatment, probability, alg_pred, gt_average_all)
 
-# with clinical history IN
-# filtered_df <- select(des1_NAI_IN_df, uid_clean, patient_id, pathology, treatment, probability, alg_pred, gt_average_all)
-# filtered_df <- select(des2_NAI_IN_df, uid_clean, patient_id, pathology, treatment, probability, alg_pred, gt_average_all)
-# filtered_df <- select(des3_NAI_IN_df, uid_clean, patient_id, pathology, treatment, probability, alg_pred, gt_average_all)
+ai_acc <- auc(roc_ai_only) 
+rad_acc <- auc(roc_rad_only) 
+rad_ch_acc <- auc(roc_rad_ch)
+
 ```
 
-4.  remove the pathology/patient observation with no alg_pred (remove NAs from the dataframe)
-
-```{r}
-no_NA_filtered_df <- na.omit(filtered_df)
-```
-
-5.  calculate the absolute errors and create a new column for the absolute errors
-    -   rad_err = \|gt_average_all - probability\|
-    -   ai_err = \|gt_average_all - alg_pred\|
-
-```{r}
-new_df <- mutate(no_NA_filtered_df, rad_err = abs(gt_average_all - probability), ai_err = abs(gt_average_all - alg_pred))
-```
-
-6.  plot the results
+### plot the results:
+tba
