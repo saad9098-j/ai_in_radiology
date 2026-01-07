@@ -1,0 +1,98 @@
+---
+title: "DQ2"
+output: html_document
+author: "emi"
+date: "2026-01-07"
+---
+
+# DQ2:  Is the diagnostic performance of radiologists with AI-assistance more accurate than without AI assistance?
+
+## Variables:
+
+-   **IVs**: Source of prediction (radiologists without AI vs. radiologists with AI), operationalized as the prediction score used:
+
+    -   radiologists without AI score: probability where with_ai = FALSE
+    -   radiologists with AI score: probability where with_ai = TRUE
+
+-   **DVs**:
+
+    -   Diagnostic performance, operationalized as discriminative ability measured by AUROC computed against the binary ground truth gt_binary_simple_all.
+
+## Plan:
+
+### tidy the data:
+
+See [this analysis](./ai_in_radiology/pivoting_dataset_study.Rmd). After that we have this [dataset](./ai_in_radiology/pivoted_dataset_study.parquet), which looks like this:
+
+![](../imgs/pivoted_dataset_study.png)
+
+### calculate AUROC with pROC:
+
+#### install and load the libraries and the dataset:
+
+-   tidyverse for data manipulation
+-   arrow to read the parquet dataset
+-   pROC for the curve and the area under it
+
+```{r}
+
+# install.packages("tidyverse")
+# install.packages("pROC")
+# install.packages("arrow")
+
+library(tidyverse)
+library(arrow)
+library(pROC)
+
+study_df <- read_parquet("../ai_in_radiology/pivoted_dataset_study.parquet")
+
+```
+
+#### get the receiver operating characteristics:
+
+-   filter for the condition (reader_only, reader_ai, reader_ai_ch)
+-   call pROC::roc with pred as predictor and binary ground truth as response
+
+```{r}
+
+# radiologists without AI score
+roc_rad_only <- study_df |>
+  filter(condition == "reader_only") |>
+  roc(
+    response  = gt_binary_simple_all,
+    predictor = pred,
+    quiet = TRUE # quiet in pROC::roc is set to TRUE to quiet the informational messages for a clean console
+  )
+
+# radiologists with AI score
+roc_rad_ai <- study_df |>
+  filter(condition == "reader_ai") |>
+  roc(
+    response  = gt_binary_simple_all,
+    predictor = pred,
+    quiet = TRUE
+  )
+
+# radiologists with AI score with clinical history
+roc_rad_ai_ch <- study_df |>
+  filter(condition == "reader_ai_ch") |>
+  roc(
+    response  = gt_binary_simple_all,
+    predictor = pred,
+    quiet = TRUE
+  )
+```
+
+#### get the area under the curve:
+
+```{r}
+
+rad_acc <- auc(roc_rad_only) 
+rad_ai_acc <- auc(roc_rad_ai) 
+rad_ai_ch_acc <- auc(roc_rad_ai_ch)
+
+```
+
+### plot the results:
+
+tba
