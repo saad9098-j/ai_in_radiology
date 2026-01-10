@@ -48,6 +48,17 @@ patient_df = pd.DataFrame(columns=["patient_id","age","gender","symptoms"])
 patient_df["patient_id"] = raw["patient_id"] # column storage => column operations run in C-speed (fast), row loops in Python-speed (slow)
 patient_df[["age", "gender", "symptoms"]] = raw["indication"].apply(parse_indication)
 
+# create age groups
+age_bins = list(range(0, 121, 10))
+age_labels = [f"{i}-{i + 9}" for i in range(0, 120, 10)]
+
+patient_df["age_group"] = pd.cut(
+    patient_df["age"],
+    bins=age_bins,
+    labels=age_labels,
+    right=False  # 0–9, 10–19, etc. (left-inclusive)
+)
+
 # Take a look at final table
 print(patient_df)
 

@@ -18,7 +18,7 @@ patients_df = pd.read_parquet(raw_data_folder / "dataset_patients_cleaned.parque
 print("Are patient_ids unique? ", str(patients_df["patient_id"].is_unique), "\n")
 
 df_all = study_df.merge(patients_df, how="outer", on="patient_id") # Join with nulls in columns of other df if there is no patient_id match
-df_cleaned = df_all[["age",  "condition", "gt_binary_simple_all", "pred"]].drop_duplicates().dropna()
+df_cleaned = df_all[["age_group",  "condition", "gt_binary_simple_all", "pred"]].drop_duplicates().dropna()
 print(df_cleaned)
 
 def auroc_safe(y_true, y_pred):
@@ -26,8 +26,14 @@ def auroc_safe(y_true, y_pred):
         return float("nan")
     return roc_auc_score(y_true, y_pred)
 
-# calculate AUROC over pred vs. gt_binary_simple_all for groups of age + condition
-df_final = (df_cleaned.groupby(["age", "condition"])[["pred","gt_binary_simple_all"]]
+# calculate AUROC over pred vs. gt_binary_simple_all for groups of age_group + condition
+df_final = (df_cleaned.groupby(["condition", "age_group"], observed=False)[["pred","gt_binary_simple_all"]]
             .apply(lambda g: auroc_safe(g["gt_binary_simple_all"], g["pred"])).reset_index(name="auroc"))
 
-print(df_final)
+with pd.option_context(
+    'display.max_rows', None,
+    'display.max_columns', None,
+    'display.width', None,
+    'display.max_colwidth', None
+):
+    print(df_final)
