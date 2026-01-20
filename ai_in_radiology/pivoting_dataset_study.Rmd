@@ -40,7 +40,7 @@ df_long <- study_df |>
 
 ```
 
-## Create new column reader condition:
+## Create new column reader_condition:
 
 ```{r}
 df_long <- df_long |>
@@ -74,15 +74,15 @@ df_long <- df_long |>
 -  recode method to "reader" vs "ai_only"
 -  create a single condition column:
      -  reader rows keep their reader_condition
-     -  AI rows get "ai_only"
+     -  AI rows get "ai"
 ```{r}
 df_long <- df_long |>
   mutate(
     method = recode(method,
-                    probability = "reader",
-                    alg_pred    = "ai_only"
+                    probability = "rad",
+                    alg_pred    = "ai"
     ),
-    condition = if_else(method == "reader", reader_condition, "ai_only")
+    diagnostic_method = if_else(method == "rad", reader_condition, "ai")
   )
 
 ```
@@ -92,16 +92,33 @@ df_long <- df_long |>
 ```{r}
 df_long <- df_long |>
   group_by(patient_id, pathology, method) |>
-  filter(method == "reader" | row_number() == 1) |>
+  filter(method == "rad" | row_number() == 1) |>
   ungroup()
 
 ```
 
-## Set uid_clean to NA for AI-only rows:
+## Set uid_clean to NA for AI-only rows and delete reader_condition, method and group_ground_truth:
 
 ```{r}
 df_final <- df_long |>
   mutate(
-    uid_clean = if_else(method == "ai_only", NA_character_, uid_clean)
-  )
+    uid_clean = if_else(method == "ai", NA_character_, uid_clean)
+  ) |>
+  select(-reader_condition, -method, -group_ground_truth)
+```
+
+## Rename the columns for better readability:
+
+```{r}
+
+df_final <- df_final |> 
+  rename(radiologist_id = uid_clean, binary_ground_truth = gt_binary_simple_all, prediction = pred)
+
+```
+
+## Export the final result as a parquet:
+
+```{r}
+
+write_parquet(df_final, "df_final.parquet")
 ```

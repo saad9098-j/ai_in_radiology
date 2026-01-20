@@ -22,9 +22,9 @@ output: html_document
 
 ### tidy the data:
 
-See [this analysis](./ai_in_radiology/pivoting_dataset_study.Rmd). After that we have this [dataset](./ai_in_radiology/pivoted_dataset_study.parquet), which looks like this:
+See [this analysis](../ai_in_radiology/pivoting_dataset_study.Rmd). After that we have this [dataset](../ai_in_radiology/pivoted_dataset_study.parquet):
 
-![](C:/HAs/Data_science_project/directory/imgs/pivoted_dataset_study.png)
+![](../imgs/pivoted_dataset_study.png)
 
 ### calculate AUROC with pROC:
 
@@ -36,9 +36,11 @@ See [this analysis](./ai_in_radiology/pivoting_dataset_study.Rmd). After that we
 ```{r}
 
 # install.packages("tidyverse")
+# install.packages("arrow")
 # install.packages("pROC")
 
-library(tidyverse) 
+library(tidyverse)
+library(arrow)
 library(pROC)
 
 study_df <- read_parquet(file.choose())
@@ -47,40 +49,40 @@ study_df <- read_parquet(file.choose())
 
 #### get the receiver operating characteristics:
 
--   filter for the condition (ai_only, reader_only or reader_ch)
+-   filter for the condition (ai, rad_only or rad_ch)
 -   call pROC::roc with pred as predictor and binary ground truth as response
 
 ```{r}
 
 # AI score
 roc_ai_only <- study_df |>
-  filter(condition == "ai_only") |>
+  filter(diagnostic_method == "ai") |>
   roc(
-    response  = gt_binary_simple_all,
-    predictor = pred,
+    response  = binary_ground_truth,
+    predictor = prediction,
     quiet = TRUE # quiet in pROC::roc is set to TRUE to quiet the informational messages for a clean console
   )
 
 # radiologist score
 roc_rad_only <- study_df |>
-  filter(condition == "reader_only") |>
+  filter(diagnostic_method == "rad_only") |>
   roc(
-    response  = gt_binary_simple_all,
-    predictor = pred,
+    response  = binary_ground_truth,
+    predictor = prediction,
     quiet = TRUE
   )
 
 # radiologist score with clinical history
 roc_rad_ch <- study_df |>
-  filter(condition == "reader_ch") |>
+  filter(diagnostic_method == "rad_ch") |>
   roc(
-    response  = gt_binary_simple_all,
-    predictor = pred,
+    response  = binary_ground_truth,
+    predictor = prediction,
     quiet = TRUE
   )
 ```
 
-#### get the area under the curve:
+#### get the AUC (area under the curve):
 
 ```{r}
 
@@ -91,4 +93,143 @@ rad_ch_acc <- auc(roc_rad_ch)
 ```
 
 ### plot the results:
-tba
+
+#### roc plot:
+
+-   AI only:
+
+```{r}
+
+plot(
+  roc_ai_only,
+  col = "#1f77b4",
+  lwd = 2,
+  legacy.axes = TRUE,
+  xlab = "False Positive Rate (FPR)",
+  ylab = "True Positive Rate (TPR)",
+  main = "ROC Curve for AI-only predictions"
+)
+
+legend(
+  "bottomright",
+  legend = c(
+    paste0("AI only (AUC = ", round(ai_acc, 3), ")")
+  ),
+  col = c("#1f77b4"),
+  lwd = 2,
+  cex = 0.9
+)
+
+```
+
+-   Radiologist only:
+
+```{r}
+
+plot.new()
+plot(
+  roc_rad_only,
+  col = "#ff7f0e",
+  lwd = 2,
+  legacy.axes = TRUE,
+  xlab = "False Positive Rate (FPR)",
+  ylab = "True Positive Rate (TPR)",
+  main = "ROC Curve for Rad-only predictions"
+)
+
+legend(
+  "bottomright",
+  legend = c(
+    paste0("Rad only (AUC = ", round(rad_acc, 3), ")")
+  ),
+  col = c("#ff7f0e"),
+  lwd = 2,
+  cex = 0.9
+)
+
+```
+
+-   Radiologist with clinical history:
+
+```{r}
+
+plot(
+  roc_rad_ch,
+  col = "#2ca02c",
+  lwd = 2,
+  legacy.axes = TRUE,
+  xlab = "False Positive Rate (FPR)",
+  ylab = "True Positive Rate (TPR)",
+  main = "ROC Curve for Rad + CH predictions"
+)
+
+legend(
+  "bottomright",
+  legend = c(
+    paste0("Rad + CH (AUC = ", round(rad_ch_acc, 3), ")")
+  ),
+  col = c("#2ca02c"),
+  lwd = 2,
+  cex = 0.9
+)
+
+```
+
+-   Now all together:
+
+```{r}
+
+plot(
+  roc_ai_only,
+  col = "#1f77b4",
+  lwd = 2,
+  legacy.axes = TRUE,
+  xlab = "False Positive Rate (FPR)",
+  ylab = "True Positive Rate (TPR)",
+  main = "ROC Curves"
+)
+
+plot(
+  roc_rad_only,
+  col = "#ff7f0e",
+  lwd = 2,
+  add = TRUE
+)
+
+plot(
+  roc_rad_ch,
+  col = "#2ca02c",
+  lwd = 2,
+  add = TRUE
+)
+
+legend(
+  "bottomright",
+  legend = c(
+    paste0("AI only (AUC = ", round(ai_acc, 3), ")"),
+    paste0("Rad only (AUC = ", round(rad_acc, 3), ")"),
+    paste0("Rad + CH (AUC = ", round(rad_ch_acc, 3), ")")
+  ),
+  col = c("#1f77b4", "#ff7f0e", "#2ca02c"),
+  lwd = 2,
+  cex = 0.9
+)
+
+```
+
+#### box plot:
+
+```{r}
+
+boxplot(
+  prediction ~ binary_ground_truth,
+  data = study_df[study_df$diagnostic_method == "ai", ],
+  names = c("Negative class", "Positive class"),
+  col = c("#FF0000", "#008000"),
+  ylab = "Predicted probability",
+  main = "AI Predictions by True Class"
+)
+
+```
+
+#### bar plot:
