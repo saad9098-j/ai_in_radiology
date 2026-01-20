@@ -1,64 +1,112 @@
-Example plain HTML site using GitLab Pages.
+# Research question
+## How does AI(-assistance) influence the diagnostic performance of detecting pathologies using radiology?
 
-Learn more about GitLab Pages at https://pages.gitlab.io and the official
-documentation https://docs.gitlab.com/ce/user/project/pages/.
+## Concepts
+### AI in radiology
+* **influence**: show correlation between diagnoses of AI and of radiologists ??
+* **AI(-assistance)**: The radiologist may use the AI predictions as part of their information environment for their own diagnosis. 
+* **Radiology** utilizes breast scans for visualizing bone structure (X-ray) to detect pathologies
+* **Diagnostic performance**:
+   * Accuracy: Share of false positives and negatives 
+   * Efficiency: Time for diagnosis
+* **Pathologies** are illnesses that impede the physical health of the human body.
+### AI in genomics
+* **ClinVar** is the massive database where doctors and labs have deposited their findings for over a decade. It documents how many times a specific variant has been seen, and what the medical consensus is on its effect.
+* **CADD** is the AI model (specifically, the Support Vector Machine) that combines over 60 evolutionary and genomic features. It was trained to distinguish between evolutionary survivors and evolutionary losers.
+## Datasets & APIs
+* Radiology study: https://www.nature.com/articles/s41597-025-05054-0 ; the AI used is CheXpert. CheXpert is a deep learning algorithm trained on 224,316 chest radiographs of 65,240 patients and uses only the X-ray image to predict the prevalence of fourteen thoracic pathologies. 
+* Plan B: genomics:
+  * BRCA1 gene (breast cancer): https://www.ncbi.nlm.nih.gov/clinvar/?term=%22BRCA1%22%5BGENE%5D&redir=gene
+  * SCN1A gene (epilepsy gene): 
+  * HFE gene (Iron Overload gene): 
+  * https://cadd.gs.washington.edu/api but might also use https://myvariant.info/ as an integrator
 
----
+### Variables in _dataset_study_:
+#### AI-assistance:
+- _with_ai_: Indicator if radiologist had access to diagnosis by Artificial Intelligence
+- _treatment_: Information environment, i.e. whether clinical history and/or AI were provided
 
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+#### Human illness
+- data includes only human patients => all fields relate to human illnesses
+- _level_: Position in pathology hierarchy
+- _severity_: Response to severity question
 
-- [GitLab CI](#gitlab-ci)
-- [GitLab User or Group Pages](#gitlab-user-or-group-pages)
-- [Did you fork this project?](#did-you-fork-this-project)
-- [Troubleshooting](#troubleshooting)
+#### Diagnostic performance
+- Efficiency
+  - _active_time_: Time spent actively working on case (in seconds)
+- Accuracy
+  - _pathology_: Indicator if pathology was diagnosed (by either ground truth, non-ground truth radiologist or AI)
+  - _probability_: Reported by radiologist on interface slider
+  - _alg_pred_: AI prediction
+  - _group_ground_truth_: Indicator if the radiologist is a ground truth radiologist to calculate share of false positives/negatives of non-ground truth radiologists and AI
 
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+### Variables in _dataset_patients_:
+#### Patient subgroups
+- _X_: contains age, gender and clinical history seperated bz commas
+- _patient_id_ links _dataset_patients_ and _dataset_study_
+- this dataset is dirty!!
 
-## GitLab CI
+### Variables in _dataset_clinvar_:
+- #### Ground truth: _germline.classification_ either benign or pathogenic
+- #### Molecular address of the mutation for the api requests:
+  1. 1st Priority: _dbSNP.ID_
+  2. 2nd Priority: _Canonicial.SPDI_ to construct the HGVS_id
 
-This project's static Pages are built by [GitLab CI][ci], following the steps
-defined in [`.gitlab-ci.yml`](.gitlab-ci.yml):
+# Operationalization
+## DQ1: Are AI predictions more accurate than radiologist diagnostic performance without AI assistance?
+### IVs in dataset_study:
+- treatment
 
-```
-image: busybox
+### DVs in dataset_study:
+- pathology
+(- probability) (wie sicher ist sich der Radiologe, data cleaning)
+- alg_pred
+- group_ground_truth
 
-pages:
-  stage: deploy
-  script:
-  - echo 'Nothing to do...'
-  artifacts:
-    paths:
-    - public
-    expire_in: 1 day
-  rules:
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-```
+## DQ2: (Saad/Emi) Comparison between dignostic performance of radiologists without and with AI assistance?
 
-The above example expects to put all your HTML files in the `public/` directory.
+## DQ3: How does age impact diagnostic performance of radiologists without AI, with AI-assistance and AI?
+### IVs in dataset_patients:
+- age
 
-## GitLab User or Group Pages
+### DVs in dataset_study:
+- pathology
+- alg_pred
+- gt_average_all
 
-To use this project as your user/group website, you will need one additional
-step: just rename your project to `namespace.gitlab.io`, where `namespace` is
-your `username` or `groupname`. This can be done by navigating to your
-project's **Settings**.
+## Potential other DQs: How do pathology characteristics influence diagnostic performance?
+### IVs in dataset_study:
+- Position in pathology hierarchy
+- Response to severity question
+- Response to size question
 
-Read more about [user/group Pages][userpages] and [project Pages][projpages].
+### DVs in dataset_study:
+Same as DQ1
 
-## Did you fork this project?
+## DQ4: (Melissa) How does AI diagnostic accuracy vary across gender subgroups compared to radiologists?
+### IVs in dataset_patients:
+- gender
 
-If you forked this project for your own use, please go to your project's
-**Settings** and remove the forking relationship, which won't be necessary
-unless you want to contribute back to the upstream project.
+### DVs in dataset_patients:
 
-## Troubleshooting
 
-1. CSS is missing! That means that you have wrongly set up the CSS URL in your
-   HTML files. Have a look at the [index.html] for an example.
+## DQ5: How does AI influence diagnostic performance under different circumstances?
+### IVs in dataset_study:
+- inventive_round: Incenctive for correct diagnosis was provided
+- total_num_rounds: Total number of reads by one radiologist => experience of radiologist
+- round: Number of patient-cases read within radiologist-session => fatigue indicator
 
-[ci]: https://about.gitlab.com/gitlab-ci/
-[index.html]: https://gitlab.com/pages/plain-html/blob/master/public/index.html
-[userpages]: https://docs.gitlab.com/ce/user/project/pages/introduction.html#user-or-group-pages
-[projpages]: https://docs.gitlab.com/ce/user/project/pages/introduction.html#project-pages
+### DVs in dataset_study:
+Same as DQ1
+
+## DQ6: How does the pre-trained evolutionary AI score (CADD score) relate to real-world clinical pathogenicity in BRCA1 genetic variants?
+### IVs:
+- CADD Score: the classification of the pathogenicity predicted by the AI obtained using the API
+
+### DVs in dataset_clinvar_BRCA1:
+- _gremlin.classification_: archived reports of the variation
+
+## DQ7: Does the CADD AI perform better at detecting diseases that appear early in life (Pediatric Onset) versus those that appear later (Adult Onset)?
+
+# Authors
+Moritz Christian Reischl, Saad Aldeen Mnowar, Emi Maliqi, Melissa Di Giovanni
