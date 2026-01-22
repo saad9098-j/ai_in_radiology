@@ -3,8 +3,8 @@ import re
 
 def parse_indication(indication_text):
     """
-    Store age, gender and symptoms from 'indication' column in dataset_patients_cleaned.parquet.
-    Read with: pd.read_parquet("dataset_patients_cleaned.parquet").
+    Store age, gender and symptoms from 'indication' column in df_patients_grouped.parquet.
+    Read with: pd.read_parquet("df_patients_grouped.parquet").
     :param indication_text: the row string of indication split by ','
     :return: the same row_list with None if missing
     """
@@ -65,6 +65,6 @@ print(patient_df)
 """ 
 Store dataset_patients as cleaned parquet which preserves all dtypes exactly.
 Requires: pip install pyarrow in terminal
-Read with: pd.read_parquet("dataset_patients_cleaned.parquet") 
+Read with: pd.read_parquet("df_patients_grouped.parquet") 
 """
-patient_df.to_parquet("dataset_patients_cleaned.parquet", index=False)
+patient_df.to_parquet("df_patients_grouped.parquet", index=False)

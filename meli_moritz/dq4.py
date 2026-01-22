@@ -12,7 +12,7 @@ raw_data_folder = REPO_ROOT / "ai_in_radiology"
 
 # require python -m pip install pyarrow
 study_df = pd.read_parquet(raw_data_folder / "pivoted_dataset_study.parquet")
-patients_df = pd.read_parquet(raw_data_folder / "dataset_patients_cleaned.parquet")
+patients_df = pd.read_parquet(raw_data_folder / "df_patients_grouped.parquet")
 
 # Check if each patient_id is unique for 1:n relationship (avoid n:m)
 print("Are patient_ids unique? ", str(patients_df["patient_id"].is_unique), "\n")
