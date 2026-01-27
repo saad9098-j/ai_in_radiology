@@ -44,41 +44,41 @@ library(tidyverse)
 library(arrow)
 library(pROC)
 
-study_df <- read_parquet("../ai_in_radiology/pivoted_dataset_study.parquet")
+study_df <- read_parquet("../ai_in_radiology/df_final.parquet")
 
 ```
 
 #### get the receiver operating characteristics:
 
--   filter for the condition (reader_only, reader_ai, reader_ai_ch)
+-   filter for the condition (rad_only, rad_ch, rad_ai_ch)
 -   call pROC::roc with pred as predictor and binary ground truth as response
 
 ```{r}
 
 # radiologists without AI score
 roc_rad_only <- study_df |>
-  filter(condition == "reader_only") |>
+  filter(diagnostic_method == "rad_only") |>
   roc(
-    response  = gt_binary_simple_all,
-    predictor = pred,
+    response  = binary_ground_truth,
+    predictor = prediction,
     quiet = TRUE # quiet in pROC::roc is set to TRUE to quiet the informational messages for a clean console
   )
 
 # radiologists with AI score
-roc_rad_ai <- study_df |>
-  filter(condition == "reader_ai") |>
+roc_rad_ch <- study_df |>
+  filter(diagnostic_method == "rad_ch") |>
   roc(
-    response  = gt_binary_simple_all,
-    predictor = pred,
+    response  = binary_ground_truth,
+    predictor = prediction,
     quiet = TRUE
   )
 
 # radiologists with AI score with clinical history
 roc_rad_ai_ch <- study_df |>
-  filter(condition == "reader_ai_ch") |>
+  filter(diagnostic_method == "rad_ai_ch") |>
   roc(
-    response  = gt_binary_simple_all,
-    predictor = pred,
+    response  = binary_ground_truth,
+    predictor = prediction,
     quiet = TRUE
   )
 ```
@@ -87,12 +87,180 @@ roc_rad_ai_ch <- study_df |>
 
 ```{r}
 
-rad_acc <- auc(roc_rad_only) 
-rad_ai_acc <- auc(roc_rad_ai) 
-rad_ai_ch_acc <- auc(roc_rad_ai_ch)
+rad_auc <- auc(roc_rad_only) 
+rad_ch_auc <- auc(roc_rad_ch) 
+rad_ai_ch_auc <- auc(roc_rad_ai_ch)
 
 ```
 
 ### plot the results:
+    
 
-tba
+#### roc plot:
+
+-   Radiologist's only:
+
+```{r}
+
+plot(
+  roc_rad_only,
+  col = "#f1c40f",
+  lwd = 2,
+  legacy.axes = TRUE,
+  xlab = "False Positive Rate (FPR)",
+  ylab = "True Positive Rate (TPR)",
+  main = "ROC Curve for Radiologists-only predictions"
+)
+
+legend(
+  "bottomright",
+  legend = c(
+    paste0("Radiologists only (AUC = ", round(rad_auc, 3), ")")
+  ),
+  col = c("#f1c40f"),
+  lwd = 2,
+  cex = 0.9
+)
+
+
+```
+
+-   Radiologist with clinical history:
+
+```{r}
+
+plot(
+  roc_rad_ch,
+  col = "#ff7f0e",
+  lwd = 2,
+  legacy.axes = TRUE,
+  xlab = "False Positive Rate (FPR)",
+  ylab = "True Positive Rate (TPR)",
+  main = "ROC Curve for Rad + CH predictions"
+)
+
+legend(
+  "bottomright",
+  legend = c(
+    paste0("Rad + CH (AUC = ", round(rad_ch_auc, 3), ")")
+  ),
+  col = c("#ff7f0e"),
+  lwd = 2,
+  cex = 0.9
+)
+
+```
+
+-   Radiologist with AI and clinical history:
+
+```{r}
+
+plot(
+  roc_rad_ai_ch,
+  col = "#e377c2",
+  lwd = 2,
+  legacy.axes = TRUE,
+  xlab = "False Positive Rate (FPR)",
+  ylab = "True Positive Rate (TPR)",
+  main = "ROC Curve for Radiologists with AI + CH predictions"
+)
+
+legend(
+  "bottomright",
+  legend = c(
+    paste0("Rad + AI + CH (AUC = ", round(rad_ai_ch_auc, 3), ")")
+  ),
+  col = c("#e377c2"),
+  lwd = 2,
+  cex = 0.9
+)
+
+```
+
+-   Now all together:
+
+```{r}
+
+plot(
+  roc_rad_only,
+  col = "#f1c40f",
+  lwd = 2,
+  legacy.axes = TRUE,
+  xlab = "False Positive Rate (FPR)",
+  ylab = "True Positive Rate (TPR)",
+  main = "ROC Curves for all diagnostic methods"
+)
+
+plot(
+  roc_rad_ch,
+  col = "#ff7f0e",
+  lwd = 2,
+  add = TRUE
+)
+
+plot(
+  roc_rad_ai_ch,
+  col = "#e377c2",
+  lwd = 2,
+  add = TRUE
+)
+
+legend(
+  "bottomright",
+  legend = c(
+    paste0("Rad only (AUC = ", round(rad_auc, 3), ")"),
+    paste0("Rad + CH (AUC = ", round(rad_ch_auc, 3), ")"),
+    paste0("Rad + AI + CH (AUC = ", round(rad_ai_ch_auc, 3), ")")
+  ),
+  col = c("#f1c40f", "#ff7f0e", "#e377c2"),
+  lwd = 2,
+  cex = 0.9
+)
+
+```
+
+
+#### bar plot:
+
+-   the AUCs from DQ1 & DQ2 are needed in the environment for this plot
+
+```{r}
+
+# AUC values
+aucs <- c(
+ai = ai_auc,
+rad_only = rad_auc,
+rad_ch = rad_ch_auc,
+rad_ai_ch = rad_ai_ch_auc
+)
+
+
+# Colors (fixed magenta with #)
+cols <- c(
+ai = "#1f77b4", # blue
+rad_only = "#f1c40f", # yellow
+rad_ch = "#ff7f0e", # orange
+rad_ai_ch = "#e377c2" # magenta
+)
+
+bp <- barplot(
+aucs,
+col = cols,
+ylim = c(0, 1),
+ylab = "Accuracy Measured by AUROC",
+xlab = "Diagnostic Method",
+las = 1, # vertical labels (readable)
+border = NA
+)
+
+
+# Add numeric values centered above bars
+text(
+x = bp,
+y = aucs,
+labels = round(aucs, 3),
+pos = 3,
+cex = 0.9
+)
+
+```
