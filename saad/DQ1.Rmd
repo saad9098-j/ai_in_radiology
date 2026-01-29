@@ -86,9 +86,9 @@ roc_rad_ch <- study_df |>
 
 ```{r}
 
-ai_acc <- auc(roc_ai_only) 
-rad_acc <- auc(roc_rad_only) 
-rad_ch_acc <- auc(roc_rad_ch)
+ai_auc <- auc(roc_ai_only) 
+rad_auc <- auc(roc_rad_only) 
+rad_ch_auc <- auc(roc_rad_ch)
 
 ```
 
@@ -113,7 +113,7 @@ plot(
 legend(
   "bottomright",
   legend = c(
-    paste0("AI only (AUC = ", round(ai_acc, 3), ")")
+    paste0("AI only (AUC = ", round(ai_auc, 3), ")")
   ),
   col = c("#1f77b4"),
   lwd = 2,
@@ -129,7 +129,7 @@ legend(
 plot.new()
 plot(
   roc_rad_only,
-  col = "#ff7f0e",
+  col = "#f1c40f",
   lwd = 2,
   legacy.axes = TRUE,
   xlab = "False Positive Rate (FPR)",
@@ -140,9 +140,9 @@ plot(
 legend(
   "bottomright",
   legend = c(
-    paste0("Rad only (AUC = ", round(rad_acc, 3), ")")
+    paste0("Rad only (AUC = ", round(rad_auc, 3), ")")
   ),
-  col = c("#ff7f0e"),
+  col = c("#f1c40f"),
   lwd = 2,
   cex = 0.9
 )
@@ -155,7 +155,7 @@ legend(
 
 plot(
   roc_rad_ch,
-  col = "#2ca02c",
+  col = "#ff7f0e",
   lwd = 2,
   legacy.axes = TRUE,
   xlab = "False Positive Rate (FPR)",
@@ -166,9 +166,9 @@ plot(
 legend(
   "bottomright",
   legend = c(
-    paste0("Rad + CH (AUC = ", round(rad_ch_acc, 3), ")")
+    paste0("Rad + CH (AUC = ", round(rad_ch_auc, 3), ")")
   ),
-  col = c("#2ca02c"),
+  col = c("#ff7f0e"),
   lwd = 2,
   cex = 0.9
 )
@@ -191,14 +191,14 @@ plot(
 
 plot(
   roc_rad_only,
-  col = "#ff7f0e",
+  col = "#f1c40f",
   lwd = 2,
   add = TRUE
 )
 
 plot(
   roc_rad_ch,
-  col = "#2ca02c",
+  col = "#ff7f0e",
   lwd = 2,
   add = TRUE
 )
@@ -206,11 +206,11 @@ plot(
 legend(
   "bottomright",
   legend = c(
-    paste0("AI only (AUC = ", round(ai_acc, 3), ")"),
-    paste0("Rad only (AUC = ", round(rad_acc, 3), ")"),
-    paste0("Rad + CH (AUC = ", round(rad_ch_acc, 3), ")")
+    paste0("AI only (AUC = ", round(ai_auc, 3), ")"),
+    paste0("Rad only (AUC = ", round(rad_auc, 3), ")"),
+    paste0("Rad + CH (AUC = ", round(rad_ch_auc, 3), ")")
   ),
-  col = c("#1f77b4", "#ff7f0e", "#2ca02c"),
+  col = c("#1f77b4", "#f1c40f", "#ff7f0e"),
   lwd = 2,
   cex = 0.9
 )
