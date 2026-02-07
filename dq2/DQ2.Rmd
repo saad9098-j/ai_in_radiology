@@ -22,9 +22,9 @@ date: "2026-01-07"
 
 ### tidy the data:
 
-See [this analysis](./ai_in_radiology/pivoting_dataset_study.Rmd). After that we have this [dataset](./ai_in_radiology/pivoted_dataset_study.parquet), which looks like this:
+See [this analysis](./ai_in_radiology/pivoting_dataset_study.Rmd). After that we have this [dataset](./ai_in_radiology/df_final.parquet), which looks like this:
 
-![](../imgs/pivoted_dataset_study.png)
+![](../data exploration/dataset images/pivoted_dataset_study.png)
 
 ### calculate AUROC with pROC:
 
@@ -81,6 +81,16 @@ roc_rad_ai_ch <- study_df |>
     predictor = prediction,
     quiet = TRUE
   )
+
+# AI only score copied from ../dq1/DQ1.Rmd
+roc_ai_only <- study_df |>
+  filter(diagnostic_method == "ai") |>
+  roc(
+    response  = binary_ground_truth,
+    predictor = prediction,
+    quiet = TRUE 
+  )
+
 ```
 
 #### get the area under the curve:
@@ -90,6 +100,8 @@ roc_rad_ai_ch <- study_df |>
 rad_auc <- auc(roc_rad_only) 
 rad_ch_auc <- auc(roc_rad_ch) 
 rad_ai_ch_auc <- auc(roc_rad_ai_ch)
+# AI only score copied from ../dq1/DQ1.Rmd
+ai_auc <- auc(roc_ai_only) 
 
 ```
 
@@ -228,10 +240,10 @@ legend(
 
 # AUC values
 aucs <- c(
-ai = ai_auc,
-rad_only = rad_auc,
-rad_ch = rad_ch_auc,
-rad_ai_ch = rad_ai_ch_auc
+AI = ai_auc,
+"Rad only" = rad_auc,
+"Rad + CH" = rad_ch_auc,
+"Rad + AI + CH" = rad_ai_ch_auc
 )
 
 

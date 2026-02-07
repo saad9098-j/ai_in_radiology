@@ -2,7 +2,9 @@
 title: "DQ1"
 author: "saad"
 date: "2025-12-05"
-output: html_document
+output:
+  html_document: default
+  pdf_document: default
 ---
 
 # DQ1: Are AI predictions more accurate than radiologist diagnostic performance without AI assistance?
@@ -22,9 +24,9 @@ output: html_document
 
 ### tidy the data:
 
-See [this analysis](../ai_in_radiology/pivoting_dataset_study.Rmd). After that we have this [dataset](../ai_in_radiology/pivoted_dataset_study.parquet):
+See [this analysis](../ai_in_radiology/pivoting_dataset_study.Rmd). After that we have this [dataset](../ai_in_radiology/df_final.parquet):
 
-![](../imgs/pivoted_dataset_study.png)
+![](../data exploration/dataset images/pivoted_dataset_study.png)
 
 ### calculate AUROC with pROC:
 
@@ -43,7 +45,7 @@ library(tidyverse)
 library(arrow)
 library(pROC)
 
-study_df <- read_parquet(file.choose())
+study_df <- read_parquet("../ai_in_radiology/df_final.parquet")
 
 ```
 
@@ -217,19 +219,43 @@ legend(
 
 ```
 
-#### box plot:
+#### bar plot:
 
 ```{r}
 
-boxplot(
-  prediction ~ binary_ground_truth,
-  data = study_df[study_df$diagnostic_method == "ai", ],
-  names = c("Negative class", "Positive class"),
-  col = c("#FF0000", "#008000"),
-  ylab = "Predicted probability",
-  main = "AI Predictions by True Class"
+# AUC values
+aucs <- c(
+AI = ai_auc,
+"Rad only" = rad_auc,
+"Rad + CH" = rad_ch_auc
+)
+
+
+# Colors (fixed magenta with #)
+cols <- c(
+AI = "#1f77b4", # blue
+"Rad only" = "#f1c40f", # yellow
+"Rad + CH" = "#ff7f0e" # orange
+)
+
+bp <- barplot(
+aucs,
+col = cols,
+ylim = c(0, 1),
+ylab = "Accuracy Measured by AUROC",
+xlab = "Diagnostic Method",
+las = 1, # vertical labels (readable)
+border = NA
+)
+
+
+# Add numeric values centered above bars
+text(
+x = bp,
+y = aucs,
+labels = round(aucs, 3),
+pos = 3,
+cex = 0.9
 )
 
 ```
-
-#### bar plot:
