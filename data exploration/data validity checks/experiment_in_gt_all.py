@@ -10,12 +10,12 @@ Answer: No, just US + Vietnam.
 pd.set_option('display.max_columns', 8)
 pd.set_option("display.width", 240)
 
-study = pd.read_parquet('dataset_study.parquet')
+study = pd.read_parquet('../original_dataset_study.parquet')
 gt_original = study[["patient_id","pathology","gt_average_us","gt_average_vietnam","gt_average_all","gt_binary_simple_all"]].drop_duplicates().loc[lambda df: df["gt_average_all"] > 0]
 print("Rows of gt_original after deduplication: "+str(gt_original.shape[0]))
 print(gt_original.head(20))
 
-study2 = pd.read_parquet('dataset_study.parquet')
+study2 = pd.read_parquet('../original_dataset_study.parquet')
 gt_study2 = study2[["patient_id","pathology","probability","group_ground_truth"]].loc[lambda df: df["group_ground_truth"]]
 gt_calc = (gt_study2[["patient_id","pathology","probability"]]
            .groupby(["patient_id","pathology"])

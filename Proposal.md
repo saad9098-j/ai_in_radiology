@@ -24,7 +24,7 @@
 * *alg_pred*: AI prediction
 * *gt_average_all*: the average of probabilities provided from ground truth radiologists
 
-![dataset](imgs/dataset_study.png)
+![dataset](data exploration/dataset images/dataset_study.png)
 <!--* Plan B: genomics:
   * BRCA1 gene (breast cancer): https://www.ncbi.nlm.nih.gov/clinvar/?term=%22BRCA1%22%5BGENE%5D&redir=gene
   * SCN1A gene (epilepsy gene): 
@@ -39,7 +39,7 @@
 * *gender*
 * *symptoms*  
 
-![dataset](imgs/dataset_patients.png)
+![dataset](data exploration/dataset images/dataset_patients.png)
 
 # Operationalization
 * '**AI(-assistance)**' --> 'treatment', depending on the dq either NAI or AI
