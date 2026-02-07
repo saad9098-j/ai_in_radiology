@@ -12,6 +12,7 @@
 
 ## Reproducibility: How to run?
 ### Requirements
+(responsible: Saad, Emi, Moritz)
 - Python / R version
 - Libraries (everyone adds here)
 
