@@ -2,6 +2,7 @@ import pandas as pd
 
 """
 Is field with_AI identical to "AI" in field treatment in dataset_study?
+Answer: Yes
 """
 
 study = pd.read_parquet("../original_dataset_study.parquet")
