@@ -291,12 +291,34 @@ plt.savefig(res_path, dpi=300, bbox_inches="tight")
 print(f"Saved {figure_name} to: {res_path}")
 plt.show()
 
+# N (data points) per bar = number of samples in each method × gender group
+bar_counts = (
+    df_gender
+    .groupby(["diagnostic_method_wo_ch", "gender_group"])
+    .size()
+    .rename("n_points")
+    .reset_index()
+    .pivot(index="diagnostic_method_wo_ch", columns="gender_group", values="n_points")
+    .reindex(index=hue_order)
+)
+bar_counts_fm = bar_counts.reindex(columns=["female", "male"]).fillna(0)
+
+shares_fm = bar_counts_fm.div(bar_counts_fm.sum(axis=1).replace(0, np.nan), axis=0)
+shares_fm = shares_fm.rename(columns={"female": "share_female", "male": "share_male"})
+
+# table: counts + shares
+counts_and_shares = bar_counts_fm.astype(int).join(shares_fm)
+
+print("\nFemale/male counts and shares per diagnostic method:")
+print(counts_and_shares.to_string(float_format=lambda x: f"{x:.3f}"))
+
 # ------
 # Plot 2: Plot 1 with confidence interval
 # ------
 
 # AUROC per condition and gender incl. significance test (p-values and 95 % confidence intervall)
 # no DeLong because it requires the same patients being in both datasets
+print("Calculate confidence intervals per bar, i.e. AUROC: 1. resample randomly, 2. calculate AUROC (n_boot = 1000), 3. use distribution of 1000 AUROC scores to calculate confidence interval. This takes some time...")
 df_method_stats = (
     df_gender[df_gender["gender_group"].isin(["female", "male"])]
     .groupby("diagnostic_method_wo_ch", observed=False)[["gender_group", "binary_ground_truth", "prediction"]]

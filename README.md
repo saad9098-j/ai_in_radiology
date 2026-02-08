@@ -72,10 +72,21 @@ Results:
 1. Open and run the file [dq4_age.py](./dq4_age/dq4_age.py)
 2. The plots are stored in the [dq4_age/results](./dq4_age/results) folder. If your IDE supports it, e.g. PyCharm, they are shown in the Graph-window as well.
 
-Results: All diagnostic methods have similar (minor) bias across patient age groups. AI is the most consistently accurate, followed by AI-assisted radiologists, while radiologists without AI-assistance are the least consistently accurate. 
+Results: 
+- All diagnostic methods have similar (minor) bias across patient age groups.
 <div style="display:flex; gap:20px;">
     <img src="./dq4_age/results/age_diagnostic_methods_auroc.png" width="85%"> 
 </div>
+
+- AI is the most consistently accurate (sd: 0.025, max_dif: 0.069). 
+- Radiologists without AI-assistance are least consistent, as they show the biggest difference between their best and least accurate patient age groups and high standard deviation (sd: 0.027, max_dif: 0.091). 
+
+| diagnostic_method_wo_ch | n_age_groups |  mean |    sd | max_diff |
+|-------------------------|-------------:|------:|------:|---------:|
+| rad_only                |           8 | 0.869 | 0.027 |    0.091 |
+| ai                      |           8 | 0.925 | 0.025 |    0.069 |
+| rad_ai                  |           8 | 0.898 | 0.028 |    0.073 |
+
 
 ## Discussion and Limitations
 (responsible: Meli)
