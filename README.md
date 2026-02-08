@@ -100,7 +100,7 @@ Overall, AI-assisted radiology improves accuracy without compromising fairness t
 
 Using AUROC as the primary accuracy metric, AI outperforms radiologists even when they have access to clinical history. Likewise, AI-assistance improves the accuracy of radiologists compared to those without AI-assistance. Segmental analyses by patient gender reveal no statistically significant performance difference. Across patient age groups, AI-assisted diagnostics show slightly improved consistency compared to radiologists without AI assistance.
 
-## Discussion and Limitationss
+## Discussion and Limitations
 Taken together, these findings raise important questions regarding diagnostic decision-making and responsibility in clinical practice. While AI systems achieve higher average diagnostic accuracy than human radiologists, this does not automatically justify assigning them a primary diagnostic role. Responsibility for diagnostic errors remains a critical issue, particularly in cases where AI recommendations influence clinical decisions. At present, accountability largely rests with the human expert, underscoring the need for clearer ethical, legal, and regulatory frameworks governing the integration of AI into medical workflows.
 
 Although no significant performance differences across patient gender or age were observed, these results should not be interpreted as evidence of comprehensive fairness. Bias may still exist along dimensions not examined in this study, such as ethnicity, skin tone, socioeconomic background, or differences in imaging equipment and acquisition protocols. Future studies should extend fairness analyses to these factors in order to better assess the robustness and generalizability of AI-assisted diagnostics.
