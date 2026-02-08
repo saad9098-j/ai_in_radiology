@@ -99,9 +99,9 @@ Results:
 (responsible: Meli)
 
 ## Results
-Overall, AI-enhanced radiology improves accuracy without compromising fairness across patient age and gender subgroups.
+Overall, AI-assisted radiology improves accuracy without compromising fairness toward patients of different ages and genders.
 
-Using AUROC as the primary accuracy metric, results show that AI outperforms radiologists. Likewise, AI-assistance improves the accuracy of radiologists compared to those without AI-assistance. Segmental analyses by patient gender reveal no statistically significant performance difference. Across patient age groups, AI-assistance leads to marginal but improved bias compared to radiologists without AI-assistance.
+Using AUROC as the primary accuracy metric, AI outperforms radiologists even when they have access to clinical history. Likewise, AI-assistance improves the accuracy of radiologists compared to those without AI-assistance. Segmental analyses by patient gender reveal no statistically significant performance difference. Across patient age groups, AI-assistance leads to marginal but improved bias compared to radiologists without AI-assistance.
 
 ## Bibliography
 1. Moehring A, Kutwal M, Huang R, et al. A Dataset for Understanding Radiologist–Artificial Intelligence Collaboration. Sci Data. 2025;12:739. doi:10.1038/s41597-025-05054-0.
