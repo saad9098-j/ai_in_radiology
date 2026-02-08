@@ -95,13 +95,16 @@ Results:
 | rad_ai            |           8 | 0.898 | 0.028 |    0.073 |
 
 
-## Discussion and Limitations
-(responsible: Meli)
-
 ## Results
 Overall, AI-assisted radiology improves accuracy without compromising fairness toward patients of different ages and genders.
 
-Using AUROC as the primary accuracy metric, AI outperforms radiologists even when they have access to clinical history. Likewise, AI-assistance improves the accuracy of radiologists compared to those without AI-assistance. Segmental analyses by patient gender reveal no statistically significant performance difference. Across patient age groups, AI-assistance leads to marginal but improved bias compared to radiologists without AI-assistance.
+Using AUROC as the primary accuracy metric, AI outperforms radiologists even when they have access to clinical history. Likewise, AI-assistance improves the accuracy of radiologists compared to those without AI-assistance. Segmental analyses by patient gender reveal no statistically significant performance difference. Across patient age groups, AI-assisted diagnostics show slightly improved consistency compared to radiologists without AI assistance.
+
+## Discussion and Limitationss
+Taken together, these findings raise important questions regarding diagnostic decision-making and responsibility in clinical practice. While AI systems achieve higher average diagnostic accuracy than human radiologists, this does not automatically justify assigning them a primary diagnostic role. Responsibility for diagnostic errors remains a critical issue, particularly in cases where AI recommendations influence clinical decisions. At present, accountability largely rests with the human expert, underscoring the need for clearer ethical, legal, and regulatory frameworks governing the integration of AI into medical workflows.
+Although no significant performance differences across patient gender or age were observed, these results should not be interpreted as evidence of comprehensive fairness. Bias may still exist along dimensions not examined in this study, such as ethnicity, skin tone, socioeconomic background, or differences in imaging equipment and acquisition protocols. Future studies should extend fairness analyses to these factors in order to better assess the robustness and generalizability of AI-assisted diagnostics.
+Several limitations of this study must be acknowledged. First, the evaluation is restricted to a single AI model, which limits the extent to which the results can be generalized to other systems. Second, radiologists were treated as a homogeneous group, without accounting for individual differences in experience, specialization, or diagnostic skill. It is likely that some radiologists benefit more from AI assistance than others, and in certain cases unaided human performance may exceed AI-supported performance. In addition, the use of a restricted dataset introduces the possibility of selection bias, and relevant confounding variables may not be fully captured.
+Given that AI systems are not error-free, the central challenge lies in designing effective forms of human–AI collaboration. Rather than pursuing full automation, future work should focus on identifying interaction strategies that enhance diagnostic reliability and patient safety. Promising approaches include AI as a second reader, AI as a first reader with mandatory human verification, or adaptive workflows that account for the experience level of the radiologist. Developing and evaluating such collaboration models will be essential for the responsible integration of AI into clinical practice.
 
 ## Bibliography
 1. Moehring A, Kutwal M, Huang R, et al. A Dataset for Understanding Radiologist–Artificial Intelligence Collaboration. Sci Data. 2025;12:739. doi:10.1038/s41597-025-05054-0.
