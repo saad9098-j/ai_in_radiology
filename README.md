@@ -63,7 +63,7 @@ The radiologists performed better with AI-Assistance
 
 Results:
 
-1. AI has the best performance for both male and female patients. Radiologists with AI have the lowest patient gender difference, i.e. bias. <div style="display:flex; gap:20px;">
+1. AI has the best performance for both male and female patients. At the same time, radiologists with AI have the lowest patient gender difference, i.e. bias. <div style="display:flex; gap:20px;">
     <img src="./dq3_gender/results/gender_diagnostic_methods_auroc.png" width="65%"> </div>
 2. No diagnostic method shows significant bias across patient genders. The differences are likely random. <div style="display:flex; gap:20px;">
     <img src="./dq3_gender/results/gender_confidence_interval.png" width="65%"> </div>
@@ -72,7 +72,7 @@ Results:
 1. Open and run the file [dq4_age.py](./dq4_age/dq4_age.py)
 2. The plots are stored in the [dq4_age/results](./dq4_age/results) folder. If your IDE supports it, e.g. PyCharm, they are shown in the Graph-window as well.
 
-Results: All diagnostic methods have similar (minor) bias across patient age groups 
+Results: All diagnostic methods have similar (minor) bias across patient age groups. AI is the most consistently accurate, followed by AI-assisted radiologists, while radiologists without AI-assistance are the least consistently accurate. 
 <div style="display:flex; gap:20px;">
     <img src="./dq4_age/results/age_diagnostic_methods_auroc.png" width="85%"> 
 </div>
