@@ -13,25 +13,8 @@ from sklearn.metrics import roc_auc_score
 import matplotlib.pyplot as plt
 
 # ------
-# Preprocessing Step 1: import and clean patient data
+# Functions
 # ------
-
-REPO_ROOT = Path(__file__).resolve().parents[1]   # ai-in-medicine-tu-python-r
-raw_data_folder = REPO_ROOT / "ai_in_radiology"
-
-# require python -m pip install pyarrow
-study_df = pd.read_parquet(raw_data_folder / "df_final.parquet")
-
-# make sure with_ai exists and is boolean-ish
-study_df["with_ai"] = study_df["with_ai"].fillna(False).astype(bool)
-
-# new 3-level diagnostic method (ignores clinical history)
-# base = rad_only / rad_ai depending on with_ai
-study_df["diagnostic_method_wo_ch"] = study_df["with_ai"].map({True: "rad_ai", False: "rad_only"})
-
-# override to "ai" where diagnostic_method is ai
-is_ai = study_df["diagnostic_method"].astype(str).eq("ai")
-study_df.loc[is_ai, "diagnostic_method_wo_ch"] = "ai"
 
 def auroc_safe(y_true, y_prediction):
     if y_true.nunique() < 2: # checks if both classes of gt (0 and 1) are present
@@ -47,19 +30,6 @@ def normalize_gender(x):
         "unknown": "unknown"
     }
     return mapping.get(s, s)
-
-# ------
-# Preprocessing Step 2: Define shared config (used in all plots)
-# ------
-hue_order = ["rad_only", "ai", "rad_ai"]
-
-method_color = {
-    "ai": "#1f77b4", # blue
-    "rad_ai": "#2ca02c", # green in between
-    "rad_only": "#f1c40f", # yellow
-    "rad_ch": "#ff7f0e", # orange
-    "rad_ch_ai": "#e377c2" # magenta
-}
 
 def apply_y_grid(ax):
     ax.grid(axis="y", which="major", color="0.8", linewidth=0.6)
@@ -81,6 +51,40 @@ def p_to_label(p):
     if p < 0.001:
         return "p<0.001"
     return f"p={p:.3f}"
+
+# ------
+# Preprocessing Step 1: import and clean patient data
+# ------
+
+REPO_ROOT = Path(__file__).resolve().parents[1]   # ai-in-medicine-tu-python-r
+raw_data_folder = REPO_ROOT / "ai_in_radiology"
+
+# require python -m pip install pyarrow
+study_df = pd.read_parquet(raw_data_folder / "df_final.parquet")
+
+# make sure with_ai exists and is boolean-ish
+study_df["with_ai"] = study_df["with_ai"].fillna(False).astype(bool)
+
+# new 3-level diagnostic method (ignores clinical history)
+# base = rad_only / rad_ai depending on with_ai
+study_df["diagnostic_method_wo_ch"] = study_df["with_ai"].map({True: "rad_ai", False: "rad_only"})
+
+# override to "ai" where diagnostic_method is ai
+is_ai = study_df["diagnostic_method"].astype(str).eq("ai")
+study_df.loc[is_ai, "diagnostic_method_wo_ch"] = "ai"
+
+# ------
+# Preprocessing Step 2: Define shared config (used in all plots)
+# ------
+hue_order = ["rad_only", "ai", "rad_ai"]
+
+method_color = {
+    "ai": "#1f77b4", # blue
+    "rad_ai": "#2ca02c", # green in between
+    "rad_only": "#f1c40f", # yellow
+    "rad_ch": "#ff7f0e", # orange
+    "rad_ch_ai": "#e377c2" # magenta
+}
 
 # ------
 # Preprocessing Step 3: join merge study and patient data

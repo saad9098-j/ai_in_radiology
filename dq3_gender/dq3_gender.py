@@ -12,25 +12,8 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 
 # ------
-# Preprocessing Step 1: import and clean patient data
+# Functions
 # ------
-
-REPO_ROOT = Path(__file__).resolve().parents[1]   # ai-in-medicine-tu-python-r
-raw_data_folder = REPO_ROOT / "ai_in_radiology"
-
-# require python -m pip install pyarrow
-study_df = pd.read_parquet(raw_data_folder / "df_final.parquet")
-
-# make sure with_ai exists and is boolean-ish
-study_df["with_ai"] = study_df["with_ai"].fillna(False).astype(bool)
-
-# new 3-level diagnostic method (ignores clinical history)
-# base = rad_only / rad_ai depending on with_ai
-study_df["diagnostic_method_wo_ch"] = study_df["with_ai"].map({True: "rad_ai", False: "rad_only"})
-
-# override to "ai" where diagnostic_method is ai
-is_ai = study_df["diagnostic_method"].astype(str).eq("ai")
-study_df.loc[is_ai, "diagnostic_method_wo_ch"] = "ai"
 
 def auroc_safe(y_true, y_prediction):
     if y_true.nunique() < 2: # checks if both classes of gt (0 and 1) are present
@@ -155,19 +138,6 @@ def bootstrap_auc_two_group_stats(
         "n_boot_used": int(len(boot_diff))
     }
 
-# ------
-# Preprocessing Step 2: Define shared config (used in all plots)
-# ------
-hue_order = ["rad_only", "ai", "rad_ai"]
-
-method_color = {
-    "ai": "#1f77b4", # blue
-    "rad_ai": "#2ca02c", # green in between
-    "rad_only": "#f1c40f", # yellow
-    "rad_ch": "#ff7f0e", # orange
-    "rad_ch_ai": "#e377c2" # magenta
-}
-
 def apply_y_grid(ax):
     ax.grid(axis="y", which="major", color="0.8", linewidth=0.6)
 
@@ -190,10 +160,47 @@ def p_to_label(p):
     return f"p={p:.3f}"
 
 # ------
+# Preprocessing Step 1: import and clean patient data
+# ------
+
+REPO_ROOT = Path(__file__).resolve().parents[1]   # ai-in-medicine-tu-python-r
+raw_data_folder = REPO_ROOT / "ai_in_radiology"
+
+# require python -m pip install pyarrow
+study_df = pd.read_parquet(raw_data_folder / "df_final.parquet")
+
+# make sure with_ai exists and is boolean-ish
+study_df["with_ai"] = study_df["with_ai"].fillna(False).astype(bool)
+
+# new 3-level diagnostic method (ignores clinical history)
+# base = rad_only / rad_ai depending on with_ai
+study_df["diagnostic_method_wo_ch"] = study_df["with_ai"].map({True: "rad_ai", False: "rad_only"})
+
+# override to "ai" where diagnostic_method is ai
+is_ai = study_df["diagnostic_method"].astype(str).eq("ai")
+study_df.loc[is_ai, "diagnostic_method_wo_ch"] = "ai"
+
+# ------
+# Preprocessing Step 2: Define shared config (used in all plots)
+# ------
+hue_order = ["rad_only", "ai", "rad_ai"]
+
+method_color = {
+    "ai": "#1f77b4", # blue
+    "rad_ai": "#2ca02c", # green in between
+    "rad_only": "#f1c40f", # yellow
+    "rad_ch": "#ff7f0e", # orange
+    "rad_ch_ai": "#e377c2" # magenta
+}
+
+# ------
 # Preprocessing Step 3: join merge study and patient data
 # ------
-patients_df = pd.read_parquet(raw_data_folder / "df_patients_grouped.parquet")
+pd.set_option("display.max_columns", None)
+pd.set_option("display.max_colwidth", None)
 
+patients_df = pd.read_parquet(raw_data_folder / "df_patients_grouped.parquet")
+# print(patients_df.head())
 # Check if each patient_id is unique for 1:n relationship (avoid n:m)
 print("Are patient_ids unique? ", str(patients_df["patient_id"].is_unique), "\n")
 
@@ -205,23 +212,16 @@ bar_colors = [method_color[m] for m in hue_order]
 # dq3_gender: AUROC by gender across diagnostic methods
 # ================================
 
-# 1) Gender-Spalte finden
-possible_gender_cols = ["gender", "sex", "patient_gender", "patient_sex", "sex_cleaned", "gender_cleaned"]
-gender_col = next((c for c in possible_gender_cols if c in df_all.columns), None)
-
-if gender_col is None:
-    raise ValueError("No gender/sex column found. Please set gender_col manually.")
-
-# 2) Neues Cleaning nur für Gender
+# 1) Remove nas and normalize gender
 df_gender = (
-    df_all[[gender_col, "diagnostic_method_wo_ch", "binary_ground_truth", "prediction"]]
+    df_all[["gender", "diagnostic_method_wo_ch", "binary_ground_truth", "prediction"]]
     .dropna()
     .copy()
 )
 
-df_gender["gender_group"] = df_gender[gender_col].apply(normalize_gender)
+df_gender["gender_group"] = df_gender["gender"].apply(normalize_gender)
 
-# 3) AUROC pro condition × gender
+# 2) Calculate AUROC per combination of diagnostic_method × gender
 df_gender_auroc = (
     df_gender
     .groupby(["diagnostic_method_wo_ch", "gender_group"], observed=False)[["prediction", "binary_ground_truth"]]
@@ -230,7 +230,7 @@ df_gender_auroc = (
 )
 
 # ------
-# Plot 1: diagnostic method on x-axis, gender in legend
+# Plot 1: diagnostic method on x-axis, AUROC on y-axis, gender in legend
 # ------
 
 gender_plot_df = (
@@ -292,7 +292,7 @@ print(f"Saved {figure_name} to: {res_path}")
 plt.show()
 
 # ------
-# Plot 2: diagnostic method on x-axis, gender in legend, with confidence interval
+# Plot 2: Plot 1 with confidence interval
 # ------
 
 # AUROC per condition and gender incl. significance test (p-values and 95 % confidence intervall)
