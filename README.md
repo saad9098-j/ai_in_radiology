@@ -67,6 +67,13 @@ Results:
     <img src="./dq3_gender/results/gender_diagnostic_methods_auroc.png" width="65%"> </div>
 2. No diagnostic method shows significant bias across patient genders. The differences are likely random. <div style="display:flex; gap:20px;">
     <img src="./dq3_gender/results/gender_confidence_interval.png" width="65%"> </div>
+3. The sample sizes underpin the validity of our findings. Even though there were many times more radiologist diagnoses than from AI, this does not diminish the meaningfulness of our finding that none of the methods is biased, since we did the significance tests only within the same diagnostic method, which all contain a mostly balanced and similarly skewed share of male to female patients. Additionally, the x-ray data was diagnosed fully by all three diagnostic methods, so the underlying data is structurally similar, and N is large even for the smallest sample (ai, female).
+
+| diagnostic_method | female |  male | share_female | share_male |
+|-------------------|-------:|------:|-------------:|-----------:|
+| rad_only          |  75255 | 86820 |        0.464 |      0.536 |
+| ai                |   1965 |  2265 |        0.465 |      0.535 |
+| rad_ai            |  61605 | 74730 |        0.452 |      0.548 |
 
 #### DQ4: Across patient age groups, which radiological diagnostic method performs the most consistent (=least bias)?
 1. Open and run the file [dq4_age.py](./dq4_age/dq4_age.py)
@@ -79,21 +86,19 @@ Results:
 </div>
 
 - AI is the most consistently accurate (sd: 0.025, max_dif: 0.069). 
-- Radiologists without AI-assistance are least consistent, as they show the biggest difference between their best and least accurate patient age groups and high standard deviation (sd: 0.027, max_dif: 0.091). 
+- Radiologists without AI-assistance are least consistent. They show the biggest difference between their best and least accurate patient age groups and a high standard deviation (sd: 0.027, max_dif: 0.091). 
 
-| diagnostic_method_wo_ch | n_age_groups |  mean |    sd | max_diff |
-|-------------------------|-------------:|------:|------:|---------:|
-| rad_only                |           8 | 0.869 | 0.027 |    0.091 |
-| ai                      |           8 | 0.925 | 0.025 |    0.069 |
-| rad_ai                  |           8 | 0.898 | 0.028 |    0.073 |
+| diagnostic_method | n_age_groups |  mean |    sd | max_diff |
+|-------------------|-------------:|------:|------:|---------:|
+| rad_only          |           8 | 0.869 | 0.027 |    0.091 |
+| ai                |           8 | 0.925 | 0.025 |    0.069 |
+| rad_ai            |           8 | 0.898 | 0.028 |    0.073 |
 
 
 ## Discussion and Limitations
 (responsible: Meli)
 
 ## Results
-This project explores the influence of AI-assistance on diagnostic performance in radiology, introducing novel data regarding human-AI-collaboration. 
-
 Overall, AI-enhanced radiology improves accuracy without compromising fairness across patient age and gender subgroups.
 
 Using AUROC as the primary accuracy metric, results show that AI outperforms radiologists. Likewise, AI-assistance improves the accuracy of radiologists compared to those without AI-assistance. Segmental analyses by patient gender reveal no statistically significant performance difference. Across patient age groups, AI-assistance leads to marginal but improved bias compared to radiologists without AI-assistance.
