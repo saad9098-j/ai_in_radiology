@@ -57,7 +57,7 @@ The radiologists performed better with AI-Assistance
     <img src="./dq2/results/barplot.png" width="48%">
 </div>
 
-#### DQ3: Across patient genders, which radiological diagnosis method performs the most consistent (=least bias)?
+#### DQ3: Across patient genders, which radiological diagnostic method performs the most consistent (=least bias)?
 1. Open and run the file [dq3_gender.py](./dq3_gender/dq3_gender.py)
 2. The plots are stored in the [dq3_gender/results](./dq3_gender/results) folder. If your IDE supports it, e.g. PyCharm, they are shown in the Graph-window as well.
 
@@ -68,7 +68,7 @@ Results:
 2. No diagnostic method shows significant bias across patient genders. The differences are likely random. <div style="display:flex; gap:20px;">
     <img src="./dq3_gender/results/gender_confidence_interval.png" width="65%"> </div>
 
-#### DQ4: Across patient age groups, which radiological diagnosis method performs the most consistent (=least bias)?
+#### DQ4: Across patient age groups, which radiological diagnostic method performs the most consistent (=least bias)?
 1. Open and run the file [dq4_age.py](./dq4_age/dq4_age.py)
 2. The plots are stored in the [dq4_age/results](./dq4_age/results) folder. If your IDE supports it, e.g. PyCharm, they are shown in the Graph-window as well.
 
