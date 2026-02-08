@@ -11,7 +11,6 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 import matplotlib.pyplot as plt
-import matplotlib.patches as mpatches
 
 # ------
 # Preprocessing Step 1: import and clean patient data
@@ -210,7 +209,7 @@ ax.set_title("Accuracy in age groups across diagnostic methods")
 ax.tick_params(axis="x", rotation=45)
 ax.legend(title="Diagnostic method", loc="lower left") #, bbox_to_anchor=(1.02, 1))
 
-res_dir = REPO_ROOT / "dq4 age" / "results"
+res_dir = REPO_ROOT / "dq4_age" / "results"
 res_dir.mkdir(parents=True, exist_ok=True)
 figure_name = "age_diagnostic_methods_auroc.png"
 res_path = res_dir / figure_name

@@ -202,7 +202,7 @@ df_all = study_df.merge(patients_df, how="outer", on="patient_id") # Join with n
 bar_colors = [method_color[m] for m in hue_order]
 
 # ================================
-# dq3 gender: AUROC by gender across diagnostic methods
+# dq3_gender: AUROC by gender across diagnostic methods
 # ================================
 
 # 1) Gender-Spalte finden
@@ -282,7 +282,7 @@ for container, hatch in zip(ax.containers, hatches):
         bar.set_facecolor(method_color[method]) # background color = method
         bar.set_hatch(hatch) # pattern = gender
 
-res_dir = REPO_ROOT / "dq3 gender" / "results"
+res_dir = REPO_ROOT / "dq3_gender" / "results"
 res_dir.mkdir(parents=True, exist_ok=True)
 figure_name = "gender_diagnostic_methods_auroc.png"
 res_path = res_dir / figure_name

@@ -1,4 +1,4 @@
-# AI(-assistance) in Radiology
+# AI-Assistance in Radiology
 
 ## Motivation and Research Question
 (responsible: Emi)
@@ -6,9 +6,11 @@
 ## Dataset and Variables
 (responsible: Emi)
 
+See bibliography [1].
+
 ## Methods
-### (AU)ROC: Probability of an existing pathology receiving a higher score than a non-existent pathology
-AUROC (Area under receiver operating characteristic) is calculated using the pROC library in R and the ..... library in python. For the goal diagnostic method:
+### (AU)ROC: Probability of an existing pathology receiving a higher score than a non-existent pathology [2]
+AUROC (Area under receiver operating characteristic) is calculated using the pROC library in R and the sklearn library in python. For the goal diagnostic method:
 - We count over multiple thresholds:
     - True Positives (TP): high Predictions that are given to positive binary ground truths
     - False Positives (FP): high Predictions that are given to negative binary ground truths
@@ -22,15 +24,17 @@ AUROC (Area under receiver operating characteristic) is calculated using the pRO
 
 ## Reproducibility: How to run?
 ### Requirements
-(responsible: Saad, Emi, Moritz)
-- Python / R version: 4.5.1 / RStudio version: RStudio 2025.09.2+418
-- Libraries (everyone adds here):
-    - R Libraries: tidyverse, arrow, pROC (see the RMD for installation commands)
+- Python version: 3.14.0
+- R version: 4.5.1
+- RStudio version: RStudio 2025.09.2+418
+- Libraries:
+    - R libraries: tidyverse, arrow, pROC (see the RMD for installation commands)
+    - Python libraries: numpy, pandas, scikit-learn, matplotlib, pyarrow
 
 ### Execution
 #### Manipulated dataset: see [this](./ai_in_radiology/pivoting_dataset_study.Rmd)
 #### DQ1: Does AI outperform radiologists?
-1. open the [Rmd file](./dq1/DQ1.Rmd)
+1. Open the [Rmd file](./dq1/DQ1.Rmd)
 2. Follow the steps or run the chunks
 3. The knitted [html file](./dq1/DQ1.html) shows the outputs
 
@@ -42,7 +46,7 @@ the AI performed better than the radiologists with different conditions
 </div>
 
 #### DQ2: Do radiologist outperform themselves with AI?
-1. open the [Rmd file](./dq2/DQ2.Rmd)
+1. Open the [Rmd file](./dq2/DQ2.Rmd)
 2. Follow the steps or run the chunks
 3. The knitted [html file](./dq2/DQ2.html) shows the outputs
 
@@ -53,30 +57,36 @@ The radiologists performed better with AI-Assistance
     <img src="./dq2/results/barplot.png" width="48%">
 </div>
 
-#### DQ3: Add question
-(responsible Meli)
-1. Which file to run?
-2. What in-between steps are required until final plots are returned?
-3. In which folder are the plots stored? e.g. dq3/results (not just outputted in IDE, because user may execute code on CLI or other IDE which doesn't show the results)
+#### DQ3: Across patient genders, which radiological diagnosis method performs the most consistent (=least bias)?
+1. Open and run the file [dq3_gender.py](./dq3_gender/dq3_gender.py)
+2. The plots are stored in the [dq3_gender/results](./dq3_gender/results) folder. If your IDE supports it, e.g. PyCharm, they are shown in the Graph-window as well.
 
 Results:
-Show the plots and answer the DQ briefly
 
-#### DQ4: Add question
-(responsible Moritz)
-1. Which file to run?
-2. What in-between steps are required until final plots are returned?
-3. In which folder are the plots stored? e.g. dq4/results (not just outputted in IDE, because user may execute code on CLI or other IDE which doesn't show the results)
+1. AI has the best performance for both male and female patients. Radiologists with AI have the lowest patient gender difference, i.e. bias. <div style="display:flex; gap:20px;">
+    <img src="./dq3_gender/results/gender_diagnostic_methods_auroc.png" width="65%"> </div>
+2. No diagnostic method shows significant bias across patient genders. The differences are likely random. <div style="display:flex; gap:20px;">
+    <img src="./dq3_gender/results/gender_confidence_interval.png" width="65%"> </div>
 
-Results:
-Show the plots and answer the DQ briefly
+#### DQ4: Across patient age groups, which radiological diagnosis method performs the most consistent (=least bias)?
+1. Open and run the file [dq4_age.py](./dq4_age/dq4_age.py)
+2. The plots are stored in the [dq4_age/results](./dq4_age/results) folder. If your IDE supports it, e.g. PyCharm, they are shown in the Graph-window as well.
+
+Results: All diagnostic methods have similar (minor) bias across patient age groups 
+<div style="display:flex; gap:20px;">
+    <img src="./dq4_age/results/age_diagnostic_methods_auroc.png" width="85%"> 
+</div>
 
 ## Discussion and Limitations
-(responsible: Meli or Moritz)
+(responsible: Meli)
 
 ## Results
-(responsible: Moritz, Meli, Emi, Saad)
-- Brief summary per DQ with focus on RQ (each author summarizes their own results)
+This project explores the influence of AI-assistance on diagnostic performance in radiology, introducing novel data regarding human-AI-collaboration. 
 
-## References
-(responsible: Moritz)
+Overall, AI-enhanced radiology improves accuracy without compromising fairness across patient age and gender subgroups.
+
+Using AUROC as the primary accuracy metric, results show that AI outperforms radiologists. Likewise, AI-assistance improves the accuracy of radiologists compared to those without AI-assistance. Segmental analyses by patient gender reveal no statistically significant performance difference. Across patient age groups, AI-assistance leads to marginal but improved bias compared to radiologists without AI-assistance.
+
+## Bibliography
+1. Moehring A, Kutwal M, Huang R, et al. A Dataset for Understanding Radiologist–Artificial Intelligence Collaboration. Sci Data. 2025;12:739. doi:10.1038/s41597-025-05054-0.
+2. Fawcett T. An introduction to ROC analysis. Pattern Recognit Lett. 2006;27(8):861–874. doi:10.1016/j.patrec.2005.10.010.
