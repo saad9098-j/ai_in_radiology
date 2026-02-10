@@ -1,12 +1,81 @@
 # AI-Assistance in Radiology
 
-## Motivation and Research Question
-(responsible: Emi)
+## Introduction
+
+### Motivation: 
+
+Artificial intelligence (AI) is increasingly used in medical diagnosis because it can process large amounts of clinical and imaging data. In several medical domains, AI systems are already used in real clinical practice. At the same time, this development raises important questions about accuracy, safety, and whether  we can trust them in medical decision-making.
+
+Radiology provides an ideal domain for studying these questions. It is already highly digitized, and large, well-labeled imaging datasets are available (e.g., public repositories such as Kaggle). Diagnostic errors in radiology can have direct clinical consequences, making accuracy particularly critical.
+
+However, most existing studies evaluate AI systems on their own rather than looking how humans and AI perform together. This creates an important research gap: we still lack a clear understanding of how AI affects human diagnostic performance when used as a support tool.
+
+### Research Question:
+
+This project investigates:
+
+How does AI-assistance influence the diagnostic performance of detecting pathologies (diseases) in radiology?
+
+Specifically, we compare:
+
+- AI working alone
+- Radiologists working alone
+- Radiologists assisted by AI
+- Radiologists using clinical history
+- Radiologists combining AI and clinical history
+
+We further analyze whether diagnostic performance remains consistent across patient age and gender groups.
 
 ## Dataset and Variables
-(responsible: Emi)
 
-See bibliography [1].
+### Dataset:
+
+For our analysis, the dataset was manipulated and reorganized to suit the needs of our research questions. 
+
+The most important variables in the study dataset are:
+Binary ground truth 
+Prediction
+Diagnostic method
+In this dataset we see who reported the predition.
+
+The additional patient dataset analyses across age and gender.
+
+### Variables:
+
+For our analysis, the main independent variable is the diagnostic method, meaning whether the prediction comes from AI alone, radiologists alone, etc. We also include age and gender as additional independent variables. Our dependent variable to answer the Research Question is as you saw we used the words accurate and perform in the data questions and they were referring to the diagnostic performance, which we measure using accuracy based on the AUROC metric.
+
+<table>
+  <tr>
+    <th>Independent Variables (IV)</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>Diagnostic method</td>
+    <td>Source of prediction (AI alone, radiologists alone, AI-assisted radiologists, etc.)</td>
+  </tr>
+  <tr>
+    <td>Age</td>
+    <td>Patient age group</td>
+  </tr>
+  <tr>
+    <td>Gender</td>
+    <td>Patient gender</td>
+  </tr>
+
+  <tr>
+    <th>Dependent Variable (DV)</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>Diagnostic performance</td>
+    <td>Accuracy of predictions measured using AUROC</td>
+  </tr>
+</table>
+
+<div style="display:flex; gap:20px;">
+    <img src="./data exploration/dataset images/pivoted_dataset_study.png" width="48%">
+    <img src="./data exploration/dataset images/dataset_patients.png" width="48%">
+</div>
 
 ## Methods
 ### (AU)ROC: Probability of an existing pathology receiving a higher score than a non-existent pathology [2]
