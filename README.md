@@ -67,7 +67,7 @@ Results:
     <img src="./dq3_gender/results/gender_diagnostic_methods_auroc.png" width="65%"> </div>
 2. No diagnostic method shows significant bias across patient genders. The differences are likely random. <div style="display:flex; gap:20px;">
     <img src="./dq3_gender/results/gender_confidence_interval.png" width="65%"> </div>
-3. The sample sizes underpin the validity of our findings. Even though there were many times more radiologist diagnoses than from AI, this does not diminish the meaningfulness of our finding that none of the methods is biased, since we did the significance tests only within the same diagnostic method, which all contain a mostly balanced and similarly skewed share of male to female patients. Additionally, the x-ray data was diagnosed fully by all three diagnostic methods, so the underlying data is structurally similar, and N is large even for the smallest sample (ai, female).
+3. The sample sizes underpin the validity of our findings. Even though there were many times more radiologist diagnoses than from AI, we did the significance tests only within the same diagnostic method, which all contain a mostly balanced and similarly skewed share of male to female patients, allowing for meaningful comparison. Additionally, the x-ray data was diagnosed fully by all three diagnostic methods, so the underlying data is structurally similar, and N is large even for the smallest sample (ai, female).
 
 | diagnostic_method | female |  male | share_female | share_male |
 |-------------------|-------:|------:|-------------:|-----------:|
