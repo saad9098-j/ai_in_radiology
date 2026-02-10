@@ -1,9 +1,3 @@
-# conda activate pr-pr-python-r
-# conda install -c conda-forge pyarrow
-# conda install -c conda-forge sklearn
-# alternatively: python -m pip install pyarrow
-# import matplotlib.pyplot as plt
-
 from pathlib import Path
 import numpy as np
 import pandas as pd
