@@ -4,7 +4,7 @@
 
 ### Motivation: 
 
-Artificial intelligence (AI) is increasingly used in medical diagnosis because it can process large amounts of clinical and imaging data. In several medical domains, AI systems are already used in real clinical practice. At the same time, this development raises important questions about accuracy, safety, and whether  we can trust them in medical decision-making.
+Artificial intelligence (AI) is increasingly used in medical diagnosis because it can process large amounts of clinical and imaging data. In several medical domains, AI systems are already used in real clinical practice. At the same time, this development raises important questions about accuracy, safety, and whether we can trust them in medical decision-making.
 
 Radiology provides an ideal domain for studying these questions. It is already highly digitized, and large, well-labeled imaging datasets are available (e.g., public repositories such as Kaggle). Diagnostic errors in radiology can have direct clinical consequences, making accuracy particularly critical.
 
@@ -16,7 +16,7 @@ This project investigates:
 
 How does AI-assistance influence the diagnostic performance of detecting pathologies (diseases) in radiology?
 
-Specifically, we compare:
+Specifically, we compare the following diagnostic methods:
 
 - AI working alone
 - Radiologists working alone
@@ -30,19 +30,21 @@ We further analyze whether diagnostic performance remains consistent across pati
 
 ### Dataset:
 
+The research team assembled the dataset by presenting the historical cases to the radiologists under a specific information environment. Each observation in the dataset is the prediction of one diagnostic method to one patient case's X-Ray and one specific pathology within an information environment. 
+
 For our analysis, the dataset was manipulated and reorganized to suit the needs of our research questions. 
 
 The most important variables in the study dataset are:
-Binary ground truth 
-Prediction
-Diagnostic method
+- Binary ground truth: This is the prediction of 10 board-certified radiologists
+- Diagnostic method: The source of the prediction 
+- Prediction
 In this dataset we see who reported the predition.
 
 The additional patient dataset analyses across age and gender.
 
 ### Variables:
 
-For our analysis, the main independent variable is the diagnostic method, meaning whether the prediction comes from AI alone, radiologists alone, etc. We also include age and gender as additional independent variables. Our dependent variable to answer the Research Question is as you saw we used the words accurate and perform in the data questions and they were referring to the diagnostic performance, which we measure using accuracy based on the AUROC metric.
+For our analysis, the main independent variable is the diagnostic method, meaning whether the prediction comes from AI alone, radiologists alone, etc. We also include age and gender as additional independent variables. Our dependent variable for answering the research question is diagnostic performance. In the data questions, the terms “accurate” and “perform” refer to this diagnostic performance, which we measure using accuracy based on the AUROC metric.
 
 <table>
   <tr>
@@ -181,3 +183,5 @@ Given that AI systems are not error-free, the central challenge lies in designin
 ## Bibliography
 1. Moehring A, Kutwal M, Huang R, et al. A Dataset for Understanding Radiologist–Artificial Intelligence Collaboration. Sci Data. 2025;12:739. doi:10.1038/s41597-025-05054-0.
 2. Fawcett T. An introduction to ROC analysis. Pattern Recognit Lett. 2006;27(8):861–874. doi:10.1016/j.patrec.2005.10.010.
+3. Litjens, G. et al. (2017). A survey on deep learning in medical image analysis. Medical Image Analysis. url: https://doi.org/10.1016/j.media.2017.07.005
+4. Rajpurkar, P. et al. (2022). Evaluating AI-enabled clinical decision support systems. Nature Medicine. doi:10.1007/s00103-025-04092-8 
