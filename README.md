@@ -32,7 +32,7 @@ We further analyze whether diagnostic performance remains consistent across pati
 
 The research team assembled the dataset by presenting the historical cases to the radiologists under a specific information environment. Each observation in the dataset is the prediction of one diagnostic method to one patient case's X-Ray and one specific pathology within an information environment. 
 
-For our analysis, the dataset was manipulated and reorganized to suit the needs of our research questions. 
+For our analysis, the dataset was preprocessed and reorganized to suit the needs of our research questions. 
 
 The most important variables in the study dataset are:
 - Binary ground truth: This is the prediction of 10 board-certified radiologists
@@ -103,7 +103,12 @@ AUROC (Area under receiver operating characteristic) is calculated using the pRO
     - Python libraries: numpy, pandas, scikit-learn, matplotlib, pyarrow
 
 ### Execution
-#### Manipulated dataset: see [this](./ai_in_radiology/pivoting_dataset_study.Rmd)
+#### Preprocessed dataset: 
+- The named of the columns where changed to more understandable names
+- A new column (diagnostic_method) was inserted to simplify the source of the predictions (using long pivoting)
+- The environment conditions were specified to one environment
+- The resulting dataset was created as a parquet file for faster read and smaller size
+To see the whole Preprocessing check [this RMarkdown](./ai_in_radiology/pivoting_dataset_study.Rmd)
 #### DQ1: Does AI outperform radiologists?
 1. Open the [Rmd file](./dq1/DQ1.Rmd)
 2. Follow the steps or run the chunks
