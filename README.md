@@ -24,7 +24,7 @@ Specifically, we compare the following diagnostic methods:
 - Radiologists using clinical history
 - Radiologists combining AI and clinical history
 
-We further analyze whether diagnostic performance remains consistent across patient age and gender groups.
+We further analyze whether diagnostic performance remains consistent across patient age and gender groups. 
 
 ## Dataset and Variables
 
